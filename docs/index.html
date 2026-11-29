@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI: A Complete Course</title>
+<meta name="description" content="A complete, source-traceable course in artificial intelligence.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><span>Home</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<div class="hero">
+<h1>A complete course in artificial intelligence, built from the source decks.</h1>
+<p class="dek">Sixteen chapters that take you from "what is AI" to probabilistic inference and neural networks, with every definition, derivation, algorithm and worked example written out. Built from twenty lecture documents, with the source of every claim recorded.</p>
+<div class="hero-actions">
+<a class="cta" href="what-is-ai.html">Start with Chapter 1 →</a>
+<a class="cta cta--ghost" href="curriculum.html">See the whole curriculum</a>
+<a class="cta cta--ghost" href="visualizations.html">Interactive visualisations</a>
+</div>
+</div>
+
+<div class="stat-row">
+<div class="stat"><b>16</b><span>chapters</span></div>
+<div class="stat"><b>5</b><span>parts</span></div>
+<div class="stat"><b>20</b><span>source documents</span></div>
+<div class="stat"><b>724</b><span>source pages</span></div>
+<div class="stat"><b>5</b><span>interactive labs</span></div>
+</div>
+
+<h2 id="what-this-is">What this is</h2>
+<p>This is a textbook, not a summary. Each chapter takes a topic that the source decks present in
+slides and rebuilds it as prose that a reader can follow without the slides in front of them:
+motivation first, then intuition, then the formal definition, then the mathematics, then the
+mechanism, then worked examples, then pseudocode, then applications, limitations and comparisons,
+then exercises.</p>
+<p>Three things distinguish it from a set of lecture notes.</p>
+<p><strong>Every topic is traceable.</strong> Each chapter opens with the source documents and page ranges it is
+built from. Where the book adds something the sources do not contain — a proof, a prerequisite,
+a correction — it says so.</p>
+<p><strong>Every algorithm is executed.</strong> Pseudocode alone teaches syntax, not behaviour. The search
+chapter shows the frontier after every expansion; the games chapter steps through a real
+minimax tree and shows which branches alpha–beta discards and why; the inference chapter
+enumerates the joint distribution term by term. These are the interactive labs.</p>
+<p><strong>Nothing is asserted without its condition.</strong> "A* is optimal" is not a fact; "A* is optimal
+on a tree if the heuristic is admissible, and on a graph if it is consistent" is. The book
+keeps the conditions attached.</p>
+<h2 id="how-the-book-is-organised">How the book is organised</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Chapters</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I — Foundations</strong></td>
+<td>1–2</td>
+<td>What AI is, and what an agent is. Everything later is about some agent doing something.</td>
+</tr>
+<tr>
+<td><strong>II — Problem solving and search</strong></td>
+<td>3–6</td>
+<td>How an agent finds a sequence of actions, and how it finds one against an opponent.</td>
+</tr>
+<tr>
+<td><strong>III — Knowledge and logic</strong></td>
+<td>7–11</td>
+<td>How an agent represents what it knows and derives what follows.</td>
+</tr>
+<tr>
+<td><strong>IV — Uncertainty</strong></td>
+<td>12–14</td>
+<td>How an agent reasons when it cannot be certain.</td>
+</tr>
+<tr>
+<td><strong>V — Learning</strong></td>
+<td>15</td>
+<td>How an agent improves from data instead of being programmed.</td>
+</tr>
+<tr>
+<td><strong>VI — Reflection</strong></td>
+<td>16</td>
+<td>What the whole enterprise means, and what it owes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read them in order the first time. The dependency graph in the
+<a href="roadmap.html">roadmap</a> shows which chapters actually require which, so a reader with
+prior knowledge can skip.</p>
+<h2 id="the-five-interactive-labs">The five interactive labs</h2>
+<div class="card-grid">
+<a class="card" href="uninformed-search.html#the-search-explorer">
+  <div class="kicker">Chapters 4 and 5</div>
+  <h3 id="search-explorer">Search explorer<a class="anchor" href="#search-explorer" aria-hidden="true">#</a></h1>
+  <p>One weighted graph, seven strategies. Step through BFS, DFS, uniform-cost, depth-limited, iterative deepening, greedy and A*, and watch the frontier and the expansion order change.</p>
+</a>
+<a class="card" href="adversarial-search.html#minimax-and-alpha-beta-explorer">
+  <div class="kicker">Chapter 6</div>
+  <h3 id="minimax-and-alpha-beta">Minimax and alpha–beta<a class="anchor" href="#minimax-and-alpha-beta" aria-hidden="true">#</a></h1>
+  <p>The assignment's game tree, stepped through node by node, with the α and β bounds visible and pruned subtrees greyed out. Change the move order and watch the pruning change.</p>
+</a>
+<a class="card" href="resolution.html#logic-lab">
+  <div class="kicker">Chapters 8 to 11</div>
+  <h3 id="logic-lab">Logic lab<a class="anchor" href="#logic-lab" aria-hidden="true">#</a></h1>
+  <p>A truth-table generator for any formula over p, q, r that classifies it as tautology, contradiction or contingent; plus a unification stepper that shows each binding and the occurs check.</p>
+</a>
+<a class="card" href="bayesian-networks.html#bayesian-network-inference">
+  <div class="kicker">Chapters 13 and 14</div>
+  <h3 id="bayesian-inference">Bayesian inference<a class="anchor" href="#bayesian-inference" aria-hidden="true">#</a></h1>
+  <p>The sprinkler network with adjustable evidence. Enumeration is shown term by term, so you can see exactly what P(Rain | Sprinkler) is summing over.</p>
+</a>
+<a class="card" href="neural-networks.html#neuron-and-gradient-descent-lab">
+  <div class="kicker">Chapter 15</div>
+  <h3 id="neuron-and-descent-lab">Neuron and descent lab<a class="anchor" href="#neuron-and-descent-lab" aria-hidden="true">#</a></h1>
+  <p>Plot each activation function with adjustable weight and bias, then run gradient descent on a quadratic loss and watch the learning rate decide between convergence and divergence.</p>
+</a>
+</div>
+
+<h2 id="how-to-use-it">How to use it</h2>
+<div class="box box--plain"><span class="box-title">Study method</span><ol>
+<li>Read the chapter's <strong>learning objectives</strong> and the <strong>before you start</strong> box. If a prerequisite
+   is unfamiliar, follow the link — the book is written to be read out of order along those edges.</li>
+<li>Read a section, then close it and try to restate the mechanism in your own words before
+   scrolling on. The <strong>knowledge check</strong> boxes are placed exactly where that restatement is
+   the thing worth testing.</li>
+<li>Work the <strong>exercises</strong> before opening <a href="solutions.html">the solutions</a>. Difficulty is marked:
+   basic, intermediate, advanced.</li>
+<li>Use the interactive labs to break things. Set the heuristic to the deck's inadmissible one and
+   watch A* return a worse path; set the learning rate to 1.2 and watch gradient descent diverge.
+   A definition you have seen fail is a definition you know.</li>
+</ol></div>
+<p>Progress is stored in your browser, per chapter — no account, no server. The tick appears in
+the sidebar so you can see what you have covered.</p>
+<h2 id="what-the-sources-contained-and-what-this-book-adds">What the sources contained, and what this book adds</h2>
+<p>The twenty documents are the lecture decks of <strong>DS-F-1004, Artificial Intelligence</strong>. They cover
+classical AI comprehensively — agents, search, games, logic, probabilistic reasoning — and one
+deck on neural networks. They do not cover machine learning beyond that, planning, robotics,
+or natural language processing in any depth, and this book does not invent them: the scope of the
+book is the scope of the sources, with prerequisites added where a reader would otherwise be
+stranded.</p>
+<p>What was added is listed openly in the <a href="references.html">source register</a> and in the
+supplement list: set notation, asymptotic complexity, the probability axioms, the derivative
+rules used in backpropagation, and a small number of proofs and corrections. Each is labelled
+at the point of use.</p>
+
+    </div>
+
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

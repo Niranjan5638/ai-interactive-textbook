@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — AI: A Complete Course</title>
+<meta name="description" content="Definitions of every technical term">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html" aria-current="page"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span>Glossary</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<p class="dek">Every technical term the book uses, with the chapter that develops it.</p>
+
+<p><input type="search" id="glossFilter" placeholder="Filter terms…" aria-label="Filter glossary terms"
+ style="width:100%;max-width:26rem;font-family:var(--font-ui);font-size:.9rem;padding:.5rem .7rem;
+ border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper);color:var(--ink);margin-bottom:1rem"></p>
+<div class="table-scroll">
+<table id="glossaryTable">
+<thead><tr><th style="width:28%">Term</th><th>Definition</th><th style="width:8%">Ch</th></tr></thead>
+<tbody>
+<tr><td><b>Actuator</b></td><td>The part of an agent that changes the environment — a wheel, a gripper, a screen.</td><td>2</td></tr>
+<tr><td><b>Admissible heuristic</b></td><td>A heuristic \(h\) that never overestimates the true cost to the goal: \(h(n) \le h^{\ast}(n)\) for all \(n\). Sufficient for A\* optimality on trees.</td><td>5</td></tr>
+<tr><td><b>Agent</b></td><td>Anything that perceives its environment through sensors and acts on it through actuators.</td><td>2</td></tr>
+<tr><td><b>Agent function</b></td><td>The abstract mapping from percept sequences to actions, \(f : \mathcal{P}^{\ast} \to \mathcal{A}\).</td><td>2</td></tr>
+<tr><td><b>Agent program</b></td><td>The concrete implementation of the agent function, running on the architecture with finite storage.</td><td>2</td></tr>
+<tr><td><b>Alpha–beta pruning</b></td><td>A minimax refinement that skips branches that provably cannot change the decision, using the bounds \(\alpha\) and \(\beta\).</td><td>6</td></tr>
+<tr><td><b>AND–OR tree</b></td><td>A search tree in backward chaining in which a node is solved if all its children (AND) or any one child (OR) is solved.</td><td>11</td></tr>
+<tr><td><b>Arc consistency</b></td><td>A constraint-satisfaction property: every value of one variable has a compatible value in each neighbour.</td><td>3</td></tr>
+<tr><td><b>A\* search</b></td><td>Best-first search ordering the frontier by \(f(n) = g(n) + h(n)\); optimal with an admissible (trees) or consistent (graphs) heuristic.</td><td>5</td></tr>
+<tr><td><b>Autonomy</b></td><td>The degree to which an agent's behaviour depends on its own experience rather than solely on its designer's prior knowledge.</td><td>2</td></tr>
+<tr><td><b>Backpropagation</b></td><td>The algorithm that computes the gradient of a loss with respect to every weight by applying the chain rule backwards through the network.</td><td>15</td></tr>
+<tr><td><b>Backward chaining</b></td><td>Goal-directed inference: start from the query, find a rule whose conclusion unifies with it, and recurse on the rule's premises.</td><td>11</td></tr>
+<tr><td><b>Bayes' theorem</b></td><td>\(P(A \mid B) = P(B \mid A)P(A)/P(B)\) — the rule that turns a likelihood and a prior into a posterior.</td><td>12</td></tr>
+<tr><td><b>Bayesian network</b></td><td>A directed acyclic graph whose nodes are random variables and whose edges encode direct dependence, with a conditional probability table for each node given its parents.</td><td>13</td></tr>
+<tr><td><b>Belief state</b></td><td>The set (or distribution) of world states the agent considers possible given its percepts. Forced by partial observability.</td><td>2, 6</td></tr>
+<tr><td><b>Best-first search</b></td><td>Any search that pops the frontier node with the lowest evaluation function value.</td><td>5</td></tr>
+<tr><td><b>Bias–variance trade-off</b></td><td>The tension between a model too simple to capture the pattern (bias) and one so flexible it fits noise (variance).</td><td>15</td></tr>
+<tr><td><b>Branching factor (\(b\))</b></td><td>The average number of successors generated from a node.</td><td>4</td></tr>
+<tr><td><b>Breadth-first search</b></td><td>Uninformed search that expands the shallowest node first, using a FIFO queue.</td><td>4</td></tr>
+<tr><td><b>Chance node</b></td><td>In expectiminimax, a node whose value is the probability-weighted average of its children, not their max or min.</td><td>6</td></tr>
+<tr><td><b>Chinese Room</b></td><td>Searle's argument that symbol manipulation according to rules does not by itself produce understanding.</td><td>16</td></tr>
+<tr><td><b>Clause</b></td><td>A disjunction of literals; the unit of resolution.</td><td>10</td></tr>
+<tr><td><b>Cognitive modelling</b></td><td>The approach to AI that tries to reproduce human internal processing, not merely human output.</td><td>1</td></tr>
+<tr><td><b>Completeness (search)</b></td><td>A search strategy is complete if it is guaranteed to find a solution whenever one exists.</td><td>4</td></tr>
+<tr><td><b>Completeness (logic)</b></td><td>A proof system is complete if every sentence entailed by a knowledge base is derivable from it.</td><td>10</td></tr>
+<tr><td><b>Conditional independence</b></td><td>\(A\) and \(B\) are conditionally independent given \(C\) if \(P(A,B \mid C) = P(A \mid C)P(B \mid C)\).</td><td>13</td></tr>
+<tr><td><b>Conditional probability table (CPT)</b></td><td>The table in a Bayesian network giving the distribution of a node for every combination of its parents' values.</td><td>13</td></tr>
+<tr><td><b>Conjunctive normal form (CNF)</b></td><td>A formula written as a conjunction of clauses, each clause a disjunction of literals.</td><td>10</td></tr>
+<tr><td><b>Consistent heuristic</b></td><td>A heuristic satisfying the triangle inequality \(h(n) \le c(n,a,n') + h(n')\). Sufficient for A\* optimality on graphs.</td><td>5</td></tr>
+<tr><td><b>Contour</b></td><td>In A\*, the set of nodes with equal \(f\) value; A\* expands contours in non-decreasing order.</td><td>5</td></tr>
+<tr><td><b>Critic</b></td><td>In a learning agent, the component that judges the performance element's actions against a fixed standard.</td><td>2</td></tr>
+<tr><td><b>Cutoff test</b></td><td>A test that stops search at a depth or time limit rather than at a terminal state.</td><td>6</td></tr>
+<tr><td><b>Declarative representation</b></td><td>Knowledge stored as facts and rules, separate from how it is used. Contrast procedural.</td><td>7</td></tr>
+<tr><td><b>Depth-first search</b></td><td>Uninformed search that expands the deepest node first, using a LIFO stack.</td><td>4</td></tr>
+<tr><td><b>Depth-limited search</b></td><td>Depth-first search with a fixed depth limit; incomplete if the solution is deeper.</td><td>4</td></tr>
+<tr><td><b>Deterministic environment</b></td><td>One in which the next state is exactly determined by the current state and the action.</td><td>2</td></tr>
+<tr><td><b>d-separation</b></td><td>A graphical criterion for conditional independence in a Bayesian network, read off chain, fork and collider structures.</td><td>13</td></tr>
+<tr><td><b>Entailment (\(\models\))</b></td><td>\(\alpha \models \beta\) if every model in which \(\alpha\) is true also makes \(\beta\) true.</td><td>8</td></tr>
+<tr><td><b>Episodic environment</b></td><td>One in which experience divides into independent episodes, so no lookahead is needed.</td><td>2</td></tr>
+<tr><td><b>Evaluation function</b></td><td>A function estimating the desirability of a node; in games, an estimate of a non-terminal position's utility.</td><td>5, 6</td></tr>
+<tr><td><b>Existential instantiation</b></td><td>Replacing \(\exists x\, P(x)\) by \(P(k)\) for a new constant \(k\).</td><td>11</td></tr>
+<tr><td><b>Expectiminimax</b></td><td>Minimax extended with chance nodes whose value is an expected value.</td><td>6</td></tr>
+<tr><td><b>Exploration vs exploitation</b></td><td>The choice between actions that look worse now but inform future decisions, and actions believed best now.</td><td>2</td></tr>
+<tr><td><b>Factorisation</b></td><td>Writing a joint distribution as a product of conditional distributions, as a Bayesian network does.</td><td>13</td></tr>
+<tr><td><b>First-order logic</b></td><td>Logic with objects, predicates, functions and quantifiers, allowing statements about all or some individuals.</td><td>9</td></tr>
+<tr><td><b>Forward chaining</b></td><td>Data-driven inference: repeatedly apply rules whose premises are satisfied to derive new facts.</td><td>11</td></tr>
+<tr><td><b>Frontier</b></td><td>The set of generated but not yet expanded nodes; the open list. Its ordering defines the search strategy.</td><td>3, 4</td></tr>
+<tr><td><b>Generalised modus ponens</b></td><td>Modus ponens for quantified sentences: from \(\forall x (p_1 \land \dots \land p_n \Rightarrow q)\) and facts that unify with the \(p_i\), conclude the corresponding instance of \(q\).</td><td>11</td></tr>
+<tr><td><b>Goal test</b></td><td>The predicate that decides whether a state is a goal.</td><td>3</td></tr>
+<tr><td><b>Graph search</b></td><td>Search that remembers expanded states to avoid revisiting them. Contrast tree search.</td><td>3</td></tr>
+<tr><td><b>Greedy best-first search</b></td><td>Best-first search ordering by \(h(n)\) alone; fast and not optimal.</td><td>5</td></tr>
+<tr><td><b>Herbrand's theorem</b></td><td>A set of first-order clauses is unsatisfiable only if some finite set of ground instances is propositionally unsatisfiable.</td><td>11</td></tr>
+<tr><td><b>Heuristic</b></td><td>A problem-specific estimate of the cost from a node to a goal, denoted \(h(n)\).</td><td>5</td></tr>
+<tr><td><b>Horizon effect</b></td><td>The failure of a depth-limited search to see a bad consequence just beyond its horizon, so it chooses a move that looks good now.</td><td>6</td></tr>
+<tr><td><b>Horn clause</b></td><td>A clause with at most one positive literal; the form that supports efficient forward and backward chaining.</td><td>10</td></tr>
+<tr><td><b>IDA\*</b></td><td>Iterative deepening A\*: repeated depth-first search with increasing \(f\)-value limits; linear space, re-expansion cost.</td><td>5</td></tr>
+<tr><td><b>Inference</b></td><td>Deriving new sentences from a knowledge base by applying sound rules.</td><td>8</td></tr>
+<tr><td><b>Inference by enumeration</b></td><td>Computing a query by summing the joint distribution over all consistent assignments; exact and exponential.</td><td>14</td></tr>
+<tr><td><b>Iterative deepening search</b></td><td>Repeated depth-limited search with increasing limits, combining BFS's completeness with DFS's space.</td><td>4</td></tr>
+<tr><td><b>Kriegspiel</b></td><td>Chess in which each player sees only their own pieces; the canonical partially observable game.</td><td>6</td></tr>
+<tr><td><b>Learning agent</b></td><td>An agent with a performance element, critic, learning element and problem generator.</td><td>2</td></tr>
+<tr><td><b>Likelihood weighting</b></td><td>Sampling inference that fixes the evidence variables and weights each sample by the likelihood of the evidence given its parents.</td><td>14</td></tr>
+<tr><td><b>Literal</b></td><td>A proposition or its negation.</td><td>10</td></tr>
+<tr><td><b>Markov blanket</b></td><td>The parents, children and children's parents of a node — the minimal set that makes it independent of everything else.</td><td>14</td></tr>
+<tr><td><b>MCMC</b></td><td>Markov chain Monte Carlo: approximate inference by generating samples from a Markov chain whose stationary distribution is the posterior.</td><td>14</td></tr>
+<tr><td><b>MGU (most general unifier)</b></td><td>The substitution that unifies two expressions while making the fewest commitments; every other unifier is an instance of it.</td><td>11</td></tr>
+<tr><td><b>Minimax</b></td><td>The decision rule for two-player zero-sum games: MAX chooses the child with the highest value, MIN the lowest.</td><td>6</td></tr>
+<tr><td><b>Model-based agent</b></td><td>An agent that maintains internal state using a transition model and a sensor model.</td><td>2</td></tr>
+<tr><td><b>Modus ponens</b></td><td>From \(p\) and \(p \Rightarrow q\), infer \(q\).</td><td>8, 11</td></tr>
+<tr><td><b>Occurs check</b></td><td>The test that prevents binding a variable to a term containing that variable, which would create an infinite term.</td><td>11</td></tr>
+<tr><td><b>Optimality</b></td><td>A search is optimal if it finds the lowest-cost solution among all solutions.</td><td>4</td></tr>
+<tr><td><b>Path cost</b></td><td>The sum of step costs along a path, denoted \(g(n)\) for the path to node \(n\).</td><td>3</td></tr>
+<tr><td><b>PEAS</b></td><td>Performance, Environment, Actuators, Sensors — the four-part description of a task environment.</td><td>2</td></tr>
+<tr><td><b>Percept</b></td><td>The agent's perceptual input at one instant.</td><td>2</td></tr>
+<tr><td><b>Percept sequence</b></td><td>The complete history of percepts received by an agent.</td><td>2</td></tr>
+<tr><td><b>Perfect rationality</b></td><td>The ideal of always choosing the genuinely best action, with unlimited computation.</td><td>1</td></tr>
+<tr><td><b>Propositional logic</b></td><td>Logic whose atoms are whole propositions with no internal structure.</td><td>8</td></tr>
+<tr><td><b>Propositionalisation</b></td><td>Converting a first-order knowledge base to propositional logic by instantiating quantifiers with all constants.</td><td>11</td></tr>
+<tr><td><b>Rational agent</b></td><td>An agent that acts to maximise expected performance given its percept sequence and built-in knowledge.</td><td>1, 2</td></tr>
+<tr><td><b>RBFS</b></td><td>Recursive best-first search: a linear-space best-first search that keeps the best alternative at each level.</td><td>5</td></tr>
+<tr><td><b>Refutation</b></td><td>Proving \(\alpha\) by showing that \(\text{KB} \land \neg\alpha\) is unsatisfiable.</td><td>10</td></tr>
+<tr><td><b>Rejection sampling</b></td><td>Sampling inference that generates full samples and discards those inconsistent with the evidence.</td><td>14</td></tr>
+<tr><td><b>Resolution</b></td><td>The inference rule that derives a new clause from two clauses containing complementary literals.</td><td>10, 11</td></tr>
+<tr><td><b>Rete algorithm</b></td><td>An incremental matching network that makes forward chaining efficient by recomputing only affected matches.</td><td>11</td></tr>
+<tr><td><b>Semantic network</b></td><td>A knowledge representation of nodes and labelled links, with inheritance along ISA links.</td><td>7</td></tr>
+<tr><td><b>Semi-decidable</b></td><td>A problem is semi-decidable if a procedure can confirm a positive answer but may never terminate on a negative one. First-order entailment is semi-decidable.</td><td>11</td></tr>
+<tr><td><b>Skolemisation</b></td><td>Replacing an existentially quantified variable by a Skolem function of the enclosing universally quantified variables, preserving satisfiability.</td><td>10</td></tr>
+<tr><td><b>SMA\*</b></td><td>Simplified memory-bounded A\*: uses all available memory, pruning the worst nodes and remembering their values.</td><td>5</td></tr>
+<tr><td><b>Soundness</b></td><td>A proof system is sound if every sentence it derives is entailed — it proves no falsehoods.</td><td>10</td></tr>
+<tr><td><b>State space</b></td><td>The set of all states reachable from the initial state by any sequence of actions.</td><td>3</td></tr>
+<tr><td><b>Stochastic environment</b></td><td>One in which an action may have several possible outcomes.</td><td>2</td></tr>
+<tr><td><b>Substitution</b></td><td>A set of variable-to-term bindings, written \(\theta\); \(SUBST(\theta, \alpha)\) applies it to \(\alpha\).</td><td>11</td></tr>
+<tr><td><b>Task environment</b></td><td>The problem for which the agent is the solution.</td><td>2</td></tr>
+<tr><td><b>Total Turing Test</b></td><td>The Turing Test extended with video and object manipulation, requiring computer vision and robotics.</td><td>1</td></tr>
+<tr><td><b>Transposition table</b></td><td>A store of previously analysed positions, so repeated positions in a game tree are evaluated once.</td><td>6</td></tr>
+<tr><td><b>Tree search</b></td><td>Search that does not remember visited states, so a state can be expanded many times.</td><td>3</td></tr>
+<tr><td><b>Truth table</b></td><td>A table of a formula's truth value under every assignment of its variables; the mechanical test for entailment in propositional logic.</td><td>8</td></tr>
+<tr><td><b>Turing Test</b></td><td>Turing's operational test of machine intelligence: can a machine's conversation be distinguished from a human's?</td><td>1</td></tr>
+<tr><td><b>Unification</b></td><td>Finding a substitution that makes two atomic sentences identical.</td><td>11</td></tr>
+<tr><td><b>Uniform-cost search</b></td><td>Uninformed search that expands the node with the lowest path cost \(g(n)\); optimal when step costs are positive.</td><td>4</td></tr>
+<tr><td><b>Universal instantiation</b></td><td>From \(\forall x\, P(x)\), infer \(P(c)\) for any constant \(c\) in the domain.</td><td>11</td></tr>
+<tr><td><b>Utility</b></td><td>A number expressing how good an outcome is; the basis of utility-based agents and of game payoffs.</td><td>2, 6</td></tr>
+<tr><td><b>Utility-based agent</b></td><td>An agent that chooses the action maximising expected utility, allowing trade-offs among competing criteria.</td><td>2</td></tr>
+<tr><td><b>Variable elimination</b></td><td>Exact inference that sums out hidden variables one at a time, combining factors to avoid recomputation.</td><td>14</td></tr>
+<tr><td><b>Vanishing gradient</b></td><td>The decay of gradients through many layers, which stops early layers learning in deep networks.</td><td>15</td></tr>
+<tr><td><b>Weak AI / strong AI</b></td><td>Weak AI claims machines can simulate intelligent behaviour; strong AI claims a machine can genuinely have a mind.</td><td>16</td></tr>
+<tr><td><b>Zero-sum game</b></td><td>A game in which one player's gain is exactly the other's loss, so utilities sum to a constant.</td><td>6</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box box--plain"><span class="box-title">How to use this</span><p>Type in the filter to narrow the list; the search button in the header (or the <code>/</code> key) searches
+the chapter text, which is usually what you want when you half-remember a term.</p></div>
+
+    </div>
+
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

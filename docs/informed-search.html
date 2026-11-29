@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informed Search and Heuristics (in preparation) — AI: A Complete Course</title>
+<meta name="description" content="Evaluation functions, greedy best-first search, A*, admissibility, consistency, optimality proofs, and memory-bounded variants.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html" aria-current="page"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="curriculum.html">Part II</a><span class="sep" aria-hidden="true">/</span><span>Chapter 5</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<div class="page-head"><p class="eyebrow">Part II · Problem Solving and Search</p><h1>Informed Search and Heuristics</h1><p class="dek">Evaluation functions, greedy best-first search, A*, admissibility, consistency, optimality proofs, and memory-bounded variants.</p><div class="meta-row"><span class="chip chip--warn">Chapter 5 · in preparation</span></div></div><div class="box box--warn"><span class="box-title">This chapter is not written yet</span><p>The plan for it is complete and is shown below, and its source pages have been read and inventoried. The prose, worked examples, pseudocode and exercises are being written chapter by chapter. Nothing on this page is a substitute for the chapter.</p></div><div class="box box--objectives"><span class="box-title">What this chapter will establish</span><ul><li>Construct an evaluation function f(n) from path cost g(n) and heuristic estimate h(n).</li><li>Trace greedy best-first search and A* on a weighted graph, showing the frontier and f-values at each step.</li><li>Define admissibility and consistency and prove that consistency implies admissibility.</li><li>Explain why A* with an admissible heuristic is optimal on trees, and why consistency is needed on graphs.</li><li>Explain why no optimal algorithm can expand fewer nodes than A* with a consistent heuristic.</li><li>Describe IDA*, RBFS and SMA* and the memory problems each addresses.</li></ul></div><h2 id="planned-sections">Planned sections</h2><ol style="font-family:var(--font-ui);font-size:.9rem"><li>Why uninformed search is not enough<ul><li style="color:var(--ink-faint)">The limits of blind search</li><li style="color:var(--ink-faint)">What a heuristic is</li><li style="color:var(--ink-faint)">Informed search: using problem knowledge</li></ul></li><li>The evaluation function<ul><li style="color:var(--ink-faint)">f(n) as an estimate of total solution cost through n</li><li style="color:var(--ink-faint)">Path cost g(n)</li><li style="color:var(--ink-faint)">Heuristic h(n)</li><li style="color:var(--ink-faint)">Combining g and h</li></ul></li><li>Greedy best-first search<ul><li style="color:var(--ink-faint)">Ordering by h(n) alone</li><li style="color:var(--ink-faint)">Worked example</li><li style="color:var(--ink-faint)">Speed and the loss of optimality</li></ul></li><li>A* search<ul><li style="color:var(--ink-faint)">f(n) = g(n) + h(n)</li><li style="color:var(--ink-faint)">Worked example on a weighted graph</li><li style="color:var(--ink-faint)">A counter-example where an inadmissible heuristic breaks optimality</li></ul></li><li>Admissible heuristics<ul><li style="color:var(--ink-faint)">Definition: never overestimates the true cost</li><li style="color:var(--ink-faint)">Why admissibility gives optimality on trees</li><li style="color:var(--ink-faint)">Designing admissible heuristics: relaxed problems, max of heuristics</li></ul></li><li>Consistent heuristics<ul><li style="color:var(--ink-faint)">Definition: the triangle inequality h(n) &lt;= c(n,a,n&#x27;) + h(n&#x27;)</li><li style="color:var(--ink-faint)">Why consistency is needed for graph search</li><li style="color:var(--ink-faint)">Consistency implies admissibility</li><li style="color:var(--ink-faint)">Constant heuristics</li></ul></li><li>Optimality of A*<ul><li style="color:var(--ink-faint)">Non-decreasing f along any path</li><li style="color:var(--ink-faint)">Contours of constant f</li><li style="color:var(--ink-faint)">Why the first goal popped is optimal</li><li style="color:var(--ink-faint)">Optimal efficiency and its catch</li></ul></li><li>Memory-bounded search<ul><li style="color:var(--ink-faint)">The memory problem of A*</li><li style="color:var(--ink-faint)">IDA*: iterative deepening on f-contours</li><li style="color:var(--ink-faint)">RBFS: recursive best-first search</li><li style="color:var(--ink-faint)">Node regeneration when memory is too small</li><li style="color:var(--ink-faint)">SMA*: simplified memory-bounded A*</li><li style="color:var(--ink-faint)">The time-memory trade-off</li></ul></li></ol><div class="box box--source"><span class="box-title">Source material</span><ul><li><code>MTech_AI_5</code>, pp. 1-60</li></ul></div><nav class="pager" aria-label="Chapter navigation"><a class="prev" href="uninformed-search.html"><span class="dir">previous</span><span class="t">Uninformed Search</span></a><a class="next" href="adversarial-search.html"><span class="dir">next</span><span class="t">Adversarial Search and Games</span></a></nav>
+
+    </div>
+
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

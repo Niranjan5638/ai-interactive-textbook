@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical Foundations — AI: A Complete Course</title>
+<meta name="description" content="Sets, functions, relations, logic notation, probability, linear algebra, calculus and asymptotic complexity, written for readers who need the prerequisites.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html" aria-current="page"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="curriculum.html">Reference</a><span class="sep" aria-hidden="true">/</span><span>Appendix A</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<div class="page-head">
+  <p class="eyebrow">Reference</p>
+  <h1>Mathematical Foundations</h1>
+  <p class="dek">Sets, functions, relations, logic notation, probability, linear algebra, calculus and asymptotic complexity, written for readers who need the prerequisites.</p>
+  <div class="meta-row"><span class="chip chip--accent">Appendix A</span></div>
+</div><h2 id="a1-sets">A.1 Sets</h2>
+<p>A <strong>set</strong> is a collection of distinct objects. \(x \in S\) means \(x\) is an element of \(S\);
+\(x \notin S\) means it is not. A set is written by listing, \(S = \{a, b, c\}\), or by
+comprehension, \(S = \{x \in \mathbb{N} \mid x > 3\}\).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Union</td>
+<td>\(A \cup B\)</td>
+<td>Elements in \(A\) or \(B\) or both</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>\(A \cap B\)</td>
+<td>Elements in both</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td>\(A \setminus B\)</td>
+<td>Elements in \(A\) and not in \(B\)</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>\(\overline{A}\)</td>
+<td>Elements of the universe not in \(A\)</td>
+</tr>
+<tr>
+<td>Subset</td>
+<td>\(A \subseteq B\)</td>
+<td>Every element of \(A\) is in \(B\)</td>
+</tr>
+<tr>
+<td>Power set</td>
+<td>\(2^{A}\) or \(\mathcal{P}(A)\)</td>
+<td>The set of all subsets of \(A\)</td>
+</tr>
+<tr>
+<td>Cardinality</td>
+<td>\(|A|\)</td>
+<td>The number of elements</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two operations recur in this book:</p>
+<ul>
+<li><strong>Cartesian product.</strong> \(A \times B = \{(a,b) \mid a \in A,\ b \in B\}\). The state space of a
+  two-variable problem is a Cartesian product, which is why its size multiplies.</li>
+<li><strong>Power set.</strong> If \(|A| = n\) then \(|2^{A}| = 2^{n}\). The power set is the reason a truth table
+  over \(n\) propositions has \(2^{n}\) rows, and the reason a set of \(n\) independent binary
+  variables has \(2^{n}\) possible assignments — the fact behind the enumeration of Chapter 14.</li>
+</ul>
+<div class="box box--example"><span class="box-title">Why $2^n$ rows</span><p>A formula over \(p\) and \(q\) must be evaluated in every combination of truth values. Each of the
+two variables contributes a factor of 2, so there are \(2 \times 2 = 4\) rows. Add \(r\) and there
+are 8. This is not a coincidence: the rows are exactly the elements of \(2^{\{p,q,r\}}\), the power
+set of the variable set, where each subset is the set of variables assigned true.</p></div>
+<h2 id="a2-functions-and-relations">A.2 Functions and relations</h2>
+<p>A <strong>function</strong> \(f : A \to B\) assigns to each element of \(A\) exactly one element of \(B\). \(A\) is
+the domain, \(B\) the codomain.</p>
+<ul>
+<li><strong>Injective</strong> (one-to-one): distinct inputs give distinct outputs.</li>
+<li><strong>Surjective</strong> (onto): every element of \(B\) is hit.</li>
+<li><strong>Bijective</strong>: both; such a function has an inverse.</li>
+</ul>
+<p>Two function forms appear constantly:</p>
+<ul>
+<li>\(f : \mathcal{P}^{\*} \to \mathcal{A}\) — the agent function of Chapter 2, from percept
+  sequences to actions.</li>
+<li>\(f(n) = g(n) + h(n)\) — the evaluation function of Chapter 5.</li>
+</ul>
+<p>A <strong>relation</strong> \(R \subseteq A \times B\) is a set of ordered pairs. A relation on a single set can
+be <strong>reflexive</strong>, <strong>symmetric</strong> and <strong>transitive</strong>; a relation with all three is an <strong>equivalence
+relation</strong> and partitions the set into classes. The <strong>ISA</strong> link of a semantic network
+(Chapter 7) is a transitive relation, which is why inheritance works.</p>
+<p><strong>Partial orders</strong> — reflexive, antisymmetric, transitive — appear as the structure of search
+trees and of the "more general than" relation between substitutions in Chapter 11.</p>
+<h2 id="a3-logic-notation">A.3 Logic notation</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Read as</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\neg p\)</td>
+<td>not \(p\)</td>
+<td>Propositional and first-order logic</td>
+</tr>
+<tr>
+<td>\(p \land q\)</td>
+<td>\(p\) and \(q\)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>\(p \lor q\)</td>
+<td>\(p\) or \(q\) (inclusive)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>\(p \Rightarrow q\)</td>
+<td>if \(p\) then \(q\)</td>
+<td>Implication; false only when \(p\) true and \(q\) false</td>
+</tr>
+<tr>
+<td>\(p \Leftrightarrow q\)</td>
+<td>\(p\) if and only if \(q\)</td>
+<td>Biconditional</td>
+</tr>
+<tr>
+<td>\(\forall x\, P(x)\)</td>
+<td>for all \(x\), \(P(x)\)</td>
+<td>First-order logic</td>
+</tr>
+<tr>
+<td>\(\exists x\, P(x)\)</td>
+<td>there exists an \(x\) with \(P(x)\)</td>
+<td>First-order logic</td>
+</tr>
+<tr>
+<td>\(\models\)</td>
+<td>entails</td>
+<td>Semantics: every model of the left is a model of the right</td>
+</tr>
+<tr>
+<td>\(\vdash\)</td>
+<td>derives</td>
+<td>Syntax: the right is provable from the left by the rules</td>
+</tr>
+<tr>
+<td>\(\alpha, \beta\)</td>
+<td>sentences</td>
+<td>Metavariables standing for formulas</td>
+</tr>
+<tr>
+<td>\(\theta\)</td>
+<td>substitution</td>
+<td>A set of variable-to-term bindings</td>
+</tr>
+<tr>
+<td>\(\varnothing\)</td>
+<td>the empty clause</td>
+<td>The contradiction that ends a refutation proof</td>
+</tr>
+</tbody>
+</table></div>
+<p>The distinction between \(\models\) and \(\vdash\) is the whole subject of Chapter 10: one is about
+truth, the other about proof, and a good system makes them coincide.</p>
+<div class="box box--warn"><span class="box-title">The implication trap</span><p>\(p \Rightarrow q\) is <strong>true</strong> whenever \(p\) is false. Students read it as causation and are
+surprised that "if pigs fly, then I am the king of France" is true. The truth table is the
+definition, and Chapter 9 shows the practical consequence: "all students are clever" is
+\(\forall x (\text{Student}(x) \Rightarrow \text{Clever}(x))\), not
+\(\forall x (\text{Student}(x) \land \text{Clever}(x))\) — the second says everything in the
+universe is a clever student.</p></div>
+<h2 id="a4-probability">A.4 Probability</h2>
+<div class="box box--def"><span class="box-title">The three axioms (Kolmogorov)</span><p>For a sample space \(\Omega\) and events \(A, B \subseteq \Omega\):</p>
+<ol>
+<li><strong>Non-negativity.</strong> \(P(A) \ge 0\) for every event \(A\).</li>
+<li><strong>Normalisation.</strong> \(P(\Omega) = 1\).</li>
+<li><strong>Additivity.</strong> If \(A \cap B = \varnothing\) then \(P(A \cup B) = P(A) + P(B)\).</li>
+</ol></div>
+<p>Everything in Chapters 12 to 14 follows from these three lines plus the definition of
+conditional probability:</p>
+<p>\[P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B) > 0\]</p>
+<p>Rearranging gives the <strong>product rule</strong> \(P(A \cap B) = P(A \mid B)P(B)\), and applying it twice in
+two different orders gives <strong>Bayes' theorem</strong>:</p>
+<p>\[P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}\]</p>
+<p>because \(P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)\).</p>
+<p>Three consequences worth deriving once and remembering:</p>
+<ul>
+<li><strong>Complement.</strong> \(P(\neg A) = 1 - P(A)\), from additivity applied to \(A\) and \(\overline{A}\).</li>
+<li><strong>Total probability.</strong> For a partition \(\{H_i\}\),
+  \(P(B) = \sum_i P(B \mid H_i)P(H_i)\). This is the denominator of Bayes' theorem, and it is
+  where most of the arithmetic in Chapter 12 goes.</li>
+<li><strong>Chain rule.</strong> \(P(A_1, \dots, A_n) = \prod_{i} P(A_i \mid A_1, \dots, A_{i-1})\). Applied to a
+  Bayesian network with the right conditional independences, this collapses to the factorisation
+  of Chapter 13.</li>
+</ul>
+<div class="box box--example"><span class="box-title">A calculation, step by step</span><p>A disease affects 1% of a population. A test detects it 99% of the time when present, and gives a
+false positive 5% of the time when absent. What is \(P(\text{disease} \mid \text{positive})\)?</p>
+<p>Write \(D\) for disease, \(+\) for a positive test. By Bayes:</p>
+<p>\[P(D \mid +) = \frac{P(+ \mid D)P(D)}{P(+)}\]</p>
+<p>The numerator is \(0.99 \times 0.01 = 0.0099\). The denominator, by total probability over
+\(\{D, \neg D\}\), is</p>
+<p>\[P(+ \mid D)P(D) + P(+ \mid \neg D)P(\neg D) = 0.0099 + 0.05 \times 0.99 = 0.0099 + 0.0495 = 0.0594\]</p>
+<p>So</p>
+<p>\[P(D \mid +) = \frac{0.0099}{0.0594} \approx 0.167\]</p>
+<p>A positive result on a 99%-accurate test leaves a 17% chance of disease, because the disease is
+rare and false positives outnumber true positives. That is the base-rate effect, and Chapter 12
+returns to it because it is the most common error in applied probability.</p></div>
+<h2 id="a5-vectors-and-matrices">A.5 Vectors and matrices</h2>
+<p>A <strong>vector</strong> \(\mathbf{x} \in \mathbb{R}^{n}\) is an ordered list of \(n\) numbers. A <strong>matrix</strong>
+\(W \in \mathbb{R}^{m \times n}\) is a rectangular array of \(m n\) numbers.</p>
+<ul>
+<li><strong>Dot product.</strong> \(\mathbf{w} \cdot \mathbf{x} = \sum_i w_i x_i\). This is the weighted sum inside
+  a neuron.</li>
+<li><strong>Matrix–vector product.</strong> \((W\mathbf{x})_i = \sum_j W_{ij} x_j\) — one dot product per row. A
+  layer of a neural network is exactly this, plus a bias vector and an activation applied
+  elementwise:</li>
+</ul>
+<p>\[\mathbf{z} = W\mathbf{x} + \mathbf{b}, \qquad \mathbf{a} = \sigma(\mathbf{z})\]</p>
+<ul>
+<li><strong>Transpose.</strong> \((W^{\top})_{ij} = W_{ji}\). Backpropagation's backward pass multiplies by
+  \(W^{\top}\), which is why the backward pass is the forward pass run in reverse.</li>
+<li><strong>Elementwise product</strong> (Hadamard), written \(A \odot B\).</li>
+</ul>
+<p>Why this matters practically: a fully connected layer with 1000 inputs and 500 outputs has
+\(500{,}000\) weights. Written as a matrix product, the computation is one library call rather than
+half a million loops, and the gradient has the same shape as the weights — which is what makes
+Chapter 15's training loop short.</p>
+<h2 id="a6-calculus">A.6 Calculus</h2>
+<p>Only three facts are needed, and Chapter 15 uses all three.</p>
+<p><strong>The derivative</strong> \(f'(x) = \frac{df}{dx}\) is the instantaneous rate of change: the slope of the
+tangent. Formally,</p>
+<p>\[f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\]</p>
+<p><strong>Rules</strong> (all derivable from that limit):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power</td>
+<td>\(\frac{d}{dx} x^{n} = n x^{n-1}\)</td>
+</tr>
+<tr>
+<td>Sum</td>
+<td>\((f + g)' = f' + g'\)</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>\((fg)' = f'g + fg'\)</td>
+</tr>
+<tr>
+<td><strong>Chain</strong></td>
+<td>\(\frac{d}{dx} f(g(x)) = f'(g(x)) \cdot g'(x)\)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the chain rule is the whole of backpropagation.</strong> A network computes a composition:
+\(\text{loss} = L(a^{(3)}),\ a^{(3)} = \sigma(z^{(3)}),\ z^{(3)} = W^{(3)}a^{(2)} + b^{(3)}\), and
+so on backwards. The derivative of the loss with respect to a weight deep in the network is a
+product of the derivatives of every function between them. That product is the chain rule applied
+repeatedly, and the efficiency of backpropagation comes from computing it once, backwards, reusing
+each intermediate factor.</p>
+<div class="box box--example"><span class="box-title">One gradient, fully worked</span><p>Let \(L(w) = (w - 3)^2 + 1\). Then</p>
+<p>\[\frac{dL}{dw} = 2(w - 3)\]</p>
+<p>At \(w = 7\) the gradient is \(8\): increasing \(w\) increases the loss, so gradient descent moves
+\(w\) down, \(w \leftarrow w - \eta \cdot 8\). At \(w = 3\) the gradient is \(0\) — a stationary point,
+and here the minimum. The interactive lab in Chapter 15 plots exactly this function.</p></div>
+<p>A <strong>partial derivative</strong> \(\frac{\partial f}{\partial x_i}\) treats all other variables as constants.
+A network has millions of parameters, so every gradient is a partial derivative, and the <strong>gradient
+vector</strong> \(\nabla f\) collects them.</p>
+<h2 id="a7-asymptotic-complexity">A.7 Asymptotic complexity</h2>
+<p>Complexity claims appear in every chapter of Part II, so the notation must be exact.</p>
+<div class="box box--def"><span class="box-title">Big-O, Big-Theta, Big-Omega</span><p>For functions \(f, g : \mathbb{N} \to \mathbb{R}^{+}\):</p>
+<ul>
+<li>\(f(n) = O(g(n))\) if there exist \(c > 0\) and \(n_0\) such that \(f(n) \le c\,g(n)\) for all
+  \(n \ge n_0\). An <strong>upper</strong> bound.</li>
+<li>\(f(n) = \Omega(g(n))\) if \(g(n) = O(f(n))\). A <strong>lower</strong> bound.</li>
+<li>\(f(n) = \Theta(g(n))\) if both. A <strong>tight</strong> bound.</li>
+</ul></div>
+<p>Read \(O\) as "grows no faster than, up to a constant, for large \(n\)". It deliberately discards
+constants and small-\(n\) behaviour, which is why a search that is \(O(b^{d})\) is unusable at
+\(b = 10, d = 12\) while one that is \(O(d)\) is fine.</p>
+<p>The growth rates that matter here, in increasing order:
+\(O(1) \ll O(\log n) \ll O(n) \ll O(n \log n) \ll O(n^{2}) \ll O(2^{n}) \ll O(n!)\).</p>
+<div class="box box--plain"><span class="box-title">Where each appears</span><ul>
+<li>\(O(b^{d})\): breadth-first search's time and space (Chapter 4).</li>
+<li>\(O(b^{m})\): depth-first search's time, with \(O(bm)\) space (Chapter 4).</li>
+<li>\(O(b^{d})\) nodes: A*'s worst case, and the reason heuristics matter (Chapter 5).</li>
+<li>\(O(b^{m})\): minimax's time (Chapter 6), improved to \(O(b^{m/2})\) in the best case by
+  alpha–beta pruning.</li>
+<li>\(O(2^{n})\): the truth-table method (Chapter 8) and inference by enumeration (Chapter 14).</li>
+</ul></div>
+<h2 id="a8-graphs">A.8 Graphs</h2>
+<p>A <strong>graph</strong> \(G = (V, E)\) is a set of vertices and a set of edges. In this book:</p>
+<ul>
+<li>A <strong>directed</strong> graph has ordered edges; a <strong>directed acyclic graph</strong> (DAG) has no cycle. A
+  Bayesian network is a DAG (Chapter 13), and the acyclicity is what makes the factorisation
+  well defined.</li>
+<li>A <strong>tree</strong> is a connected acyclic graph; a <strong>search tree</strong> is a tree whose nodes are paths, not
+  states (Chapter 3). The distinction is the source of the most common search bug.</li>
+<li>A <strong>path</strong> is a sequence of edges; a <strong>cycle</strong> returns to its start.</li>
+<li><strong>Connected</strong> means a path exists between every pair of vertices.</li>
+<li>A <strong>topological order</strong> of a DAG lists vertices so that every edge points forward. Bayesian
+  network inference uses one.</li>
+</ul>
+<p>Two facts used later:</p>
+<ol>
+<li><strong>A DAG has at least one vertex with in-degree zero</strong>, which is why a topological order exists
+   and why the joint distribution of a Bayesian network can be written down without circularity.</li>
+<li><strong>In a tree, the number of nodes at depth \(d\) with branching factor \(b\) is \(b^{d}\)</strong>, so the
+   total up to depth \(d\) is \(\frac{b^{d+1}-1}{b-1}\) — the geometric series behind every
+   "search explodes" argument in Part II.</li>
+</ol>
+<h2 id="a9-a-note-on-proofs">A.9 A note on proofs</h2>
+<p>Several chapters contain proofs, and the conventions are worth stating once.</p>
+<ul>
+<li><strong>Direct proof.</strong> Assume the premises, derive the conclusion by valid steps.</li>
+<li><strong>Proof by contradiction.</strong> Assume the negation of what you want, derive a falsehood. This is
+  the method of resolution (Chapter 10) and of the semi-decidability argument (Chapter 11).</li>
+<li><strong>Proof by induction.</strong> Show the base case, then show that if it holds for \(n\) it holds for
+  \(n+1\). Used for the optimality of A* (Chapter 5) and for the soundness of inference rules
+  (Chapter 10).</li>
+<li><strong>Counter-example.</strong> To disprove a universal claim, one example suffices. Most of the
+  "why this fails" sections are counter-examples, and they are proofs.</li>
+</ul>
+<div class="box box--plain"><span class="box-title">How to read a proof in this book</span><p>Each proof states its assumptions before it starts, because the assumptions are where the claim
+lives. "A* is optimal" is false without them; "A* is optimal if \(h\) is admissible" is a theorem.
+If you cannot state the assumption, you do not have the theorem.</p></div><div class="complete-bar" data-complete="math-foundations"><button class="btn" data-mark>Mark chapter as complete</button><span data-mark-label>Progress is stored in this browser only.</span></div>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="philosophy-ethics.html"><span class="dir">previous</span><span class="t">Philosophy, Ethics and the Future of AI</span></a><a class="next" href="algorithms.html"><span class="dir">next</span><span class="t">Algorithm Reference</span></a></nav>
+    </div>
+<aside class="toc-rail" aria-label="On this page"><h2>On this page</h2><ol><li class="lvl2"><a href="#a1-sets">A.1 Sets</a></li><li class="lvl2"><a href="#a2-functions-and-relations">A.2 Functions and relations</a></li><li class="lvl2"><a href="#a3-logic-notation">A.3 Logic notation</a></li><li class="lvl2"><a href="#a4-probability">A.4 Probability</a></li><li class="lvl2"><a href="#a5-vectors-and-matrices">A.5 Vectors and matrices</a></li><li class="lvl2"><a href="#a6-calculus">A.6 Calculus</a></li><li class="lvl2"><a href="#a7-asymptotic-complexity">A.7 Asymptotic complexity</a></li><li class="lvl2"><a href="#a8-graphs">A.8 Graphs</a></li><li class="lvl2"><a href="#a9-a-note-on-proofs">A.9 A note on proofs</a></li></ol></aside>
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

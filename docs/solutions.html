@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions to Exercises — AI: A Complete Course</title>
+<meta name="description" content="Worked answers to every exercise, kept separate so you can attempt the questions first.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html" aria-current="page"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="curriculum.html">Reference</a><span class="sep" aria-hidden="true">/</span><span>Appendix E</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<div class="page-head">
+  <p class="eyebrow">Reference</p>
+  <h1>Solutions to Exercises</h1>
+  <p class="dek">Worked answers to every exercise, kept separate so you can attempt the questions first.</p>
+  <div class="meta-row"><span class="chip chip--accent">Appendix E</span></div>
+</div><p class="dek">Worked answers. Attempt the questions first — a solution read before an attempt teaches almost nothing.</p>
+
+<div class="box box--warn"><span class="box-title">Scope of this appendix</span><p>This appendix currently answers the exercises of the chapters that are complete. Answers are
+added chapter by chapter as the book is written; an exercise with no answer here belongs to a
+chapter that is still in preparation. Nothing is omitted silently.</p></div>
+<h2 id="chapter-1-what-artificial-intelligence-is">Chapter 1 — What artificial intelligence is</h2>
+<p><strong>1.1</strong> <em>(a) A chess engine that beats a grandmaster</em> — <strong>acting rationally</strong>. It is judged by
+outcome against a performance measure (winning), not by resemblance to a human's play, and it
+need not reason the way a grandmaster does.
+<em>(b) A program reproducing human reaction times on a memory task</em> — <strong>thinking humanly</strong>. The
+target is the match between internal processing and a human's, so a faster, more accurate program
+would fail the specification.
+<em>(c) A theorem prover for Euclidean geometry</em> — <strong>thinking rationally</strong>. Correctness is defined
+by the laws of derivation, and speed is irrelevant to whether the proof is valid.
+<em>(d) A chatbot that passes as human for five minutes</em> — <strong>acting humanly</strong>. The criterion is
+indistinguishability from a human in conversation, whatever the mechanism.</p>
+<p><strong>1.2</strong> It would certify <strong>conversational competence under test conditions</strong>: that the system can
+sustain dialogue in natural language, bring knowledge to bear, reason well enough to stay
+coherent, and adapt to the interrogator. That is a real achievement, and it covers the four
+requirements of section 1.3.2 at least operationally.
+It would <strong>not</strong> certify understanding, or the ability to act in the world, or robustness outside
+the interrogator's questions. The distinction: the test measures the <em>behaviour</em> the four
+requirements produce, not the <em>mechanisms</em> they name. A system can imitate the outputs of
+knowledge representation without representing knowledge — which is precisely the Chinese Room
+worry of Chapter 16.</p>
+<p><strong>1.3</strong> A measure of "emails correctly classified" is maximised by classifying everything as
+<strong>not spam</strong>, if spam is a minority of traffic: with 10% spam, always answering "not spam" scores
+90%. The agent has maximised the measure and destroyed the purpose.
+The measure should reflect the <strong>asymmetry of costs</strong>: a missed spam costs the user attention, a
+false positive can cost them a lost business contact, and those are not equal. A defensible
+measure is expected cost, $\mathbb{E}[\text{cost}] = c_{\text{FN}} \cdot \text{FN} +
+c_{\text{FP}} \cdot \text{FP}$, with the costs supplied by the deployment context. This is the
+same failure mode as the vacuum-world measure in section 2.3.1: the agent optimises the
+specification, not the intention.</p>
+<p><strong>1.4</strong> The definition is
+\(a^{\ast} = \arg\max_{a \in A(p)} \mathbb{E}[U \mid p, a]\).
+The conditioning on \(p\) means the expectation is taken over the agent's <strong>posterior</strong> given what
+it has perceived. An agent that ignores \(p\) must use some other distribution — typically the
+prior, or a fixed assumption. Its expected utility is then computed under the wrong distribution,
+so the maximiser it selects is the best action <em>for a different information state</em>.
+It may still choose the objectively best action, by luck: the definition says the agent <em>should
+select</em> the action maximising expected performance given the evidence. Ignoring the evidence means
+the agent is not implementing that maximisation, so it is not rational under the definition even
+when the outcome is right. This is the formal content of "rationality is not judged by outcomes".</p>
+<p><strong>1.5</strong> The three conditions are: the problem space is large; information is incomplete or
+uncertain; exact solutions are impractical.
+An exhaustive-search route finder:
+- <em>Large space</em>: <strong>yes</strong>, which is why it needs search at all — but the method it uses is the
+  brute-force one, so it treats the size as something to endure rather than exploit.
+- <em>Uncertainty</em>: <strong>no</strong>, it assumes known, exact edge costs.
+- <em>Exactness impractical</em>: it violates this condition by insisting on the exact optimum.</p>
+<p>So it is an AI method in the weak sense that it addresses a combinatorial problem, but it is not
+an AI method in the sense this course means: it does not use problem knowledge to avoid the
+explosion, and it cannot handle a world where the costs are estimates. Chapter 5's A* is the
+version that does.</p>
+<p><strong>1.6</strong> <em>From neural networks</em>: adding layers and units increases capacity, but capacity without
+data and regularisation produces memorisation, not intelligence. The perceptron's history is the
+sharp case: a single-layer network cannot represent XOR, and adding hardware does not fix a
+representational limit — adding a <em>hidden layer</em> does. Capability changed because of architecture
+and training, not size alone.
+<em>From search theory</em>: the number of nodes grows as \(b^{d}\). Doubling the machine's speed lets you
+search one level deeper at the same cost, so a hardware improvement of a factor of \(k\) buys
+\(\log_b k\) extra depth. Exponential growth defeats linear gains. The only way to win is a better
+heuristic, which is knowledge, not hardware.</p>
+<p><strong>1.7</strong> The claim is false, and it confuses <em>expressiveness</em> with <em>usefulness</em>.
+Logic gives an agent things expected-utility maximisation does not:
+1. <strong>Compositional, inspectable knowledge.</strong> A logical knowledge base can be read, audited and
+   corrected sentence by sentence; a utility function cannot tell you <em>why</em> it prefers an action.
+2. <strong>Guaranteed truth-preservation.</strong> Sound inference never derives a falsehood from true premises,
+   which is exactly what you want in a safety-critical rule ("if the pressure exceeds the limit,
+   shut the valve"). A probabilistic agent can be wrong with high confidence.
+3. <strong>Explanation.</strong> A derivation is an argument, which is what a regulator, a clinician or a
+   passenger needs.
+Logic's limits are real, which is why the book puts logic in Part III and probability in Part IV
+rather than choosing between them. The honest position is that they answer different questions.</p>
+<p><strong>1.8</strong> A measure that does not reduce to speed, for example:
+\[U = w_1 \cdot \text{safety} + w_2 \cdot \text{comfort} - w_3 \cdot \text{time} - w_4 \cdot \text{cost}\]
+with safety as a hard constraint (any collision, however small, dominates).
+The dimension that makes it hard to optimise is <strong>dynamics combined with partial observability</strong>:
+the environment changes while the agent decides, and the agent cannot see what it needs to see
+(pedestrians behind a bus). So it must act on a belief about the present and a prediction about
+the future, under a deadline. <strong>Continuous</strong> state makes it worse: there is no finite set of
+actions to enumerate, so "maximise \(U\)" becomes an optimisation over a continuous space rather
+than a comparison of a list.</p>
+<h2 id="chapter-2-intelligent-agents">Chapter 2 — Intelligent agents</h2>
+<p><strong>2.1</strong> <em>(a) Spam filter.</em> P: precision and recall weighted by cost; E: an email stream from
+adversarial senders; A: label, move to folder, block sender; S: headers, body text, links, sender
+reputation. <strong>Conflict</strong>: aggressive filtering catches more spam and loses more legitimate mail.
+<em>(b) Search engine.</em> P: relevance, freshness, latency, revenue; E: the web and the query stream;
+A: return a ranked list; S: the index, query logs, click logs. <strong>Conflict</strong>: relevance versus
+revenue from sponsored results, and freshness versus index cost.
+<em>(c) Warehouse picker.</em> P: items per hour, accuracy, safety, damage; E: a warehouse with people
+and robots; A: wheels, arm, lift; S: cameras, lidar, weight sensors, barcode readers.
+<strong>Conflict</strong>: speed versus safety, and speed versus accuracy (faster picking drops more items).</p>
+<p><strong>2.2</strong> <em>(a) Chess against a computer</em>: fully observable; multi-agent (competitive); deterministic;
+sequential; static with a clock (semidynamic); discrete; known.
+<em>(b) Medical diagnosis</em>: partially observable (the patient's state is hidden); single-agent in the
+reasoning, though the patient is an agent in the wider loop; stochastic (test results are noisy,
+disease progression is uncertain); sequential (a test changes what you know and what you do next);
+dynamic if the patient is deteriorating, else static; mixed discrete and continuous (lab values);
+partially known (drug responses).
+<em>(c) Robot vacuum with a pet</em>: partially observable (dirt under furniture, the pet moves); the pet
+is an agent — it reacts — so multi-agent, though not adversarial; stochastic (the pet moves the
+dirt, wheels slip); sequential; dynamic; continuous; unknown (the house is not mapped).
+<em>(d) Image classifier on a fixed test set</em>: fully observable; single-agent; deterministic; episodic
+(each image is independent — this is the key classification); static; continuous input but discrete
+output; known.</p>
+<p><strong>2.3</strong> A lookup table <em>is</em> the agent function, so it is correct by construction: for each percept
+sequence it returns the action the designer intended, with no computation.
+It is unimplementable because the number of percept sequences grows exponentially in the horizon.
+With 4 percepts and 10 steps there are
+\[4^{10} = 1{,}048{,}576\]
+entries. That is only a million — storable. At 100 steps it is $4^{100} \approx 1.6 \times
+10^{60}$, which exceeds the number of atoms in the observable universe. The table is not merely
+large; it is un<em>writable</em>, so it cannot even be specified. This is why the agent function must be
+<em>computed</em> by a compact program rather than stored.</p>
+<p><strong>2.4</strong> The counter-example: a card game in which the deck is shuffled by a deterministic
+algorithm the agent does not know. The world is deterministic — the shuffle is fixed — but the
+agent cannot see the deck, so from its percepts the next card is unpredictable and it must reason
+probabilistically. Determinism is a property of the world; probability is a property of the
+agent's knowledge.
+The confused dimension is <strong>observability</strong>, conflated with <strong>determinism</strong>. Partial
+observability makes a deterministic world <em>appear</em> stochastic (section 2.5.4), which is exactly
+the source's point about hidden variables.</p>
+<p><strong>2.5</strong> Simple reflex agent, local percept, two squares:</p>
+<pre><code>rule: if Dirty then Suck
+rule: if Clean and at A then Right
+rule: if Clean and at B then Left
+</code></pre>
+<p>Trace from (A dirty, B dirty, agent at A):
+- Step 1: percept (A, Dirty) → <strong>Suck</strong>. Now A is clean.
+- Step 2: percept (A, Clean) → <strong>Right</strong>. Now at B.
+- Step 3: percept (B, Dirty) → <strong>Suck</strong>. Now B is clean.
+- Step 4: percept (B, Clean) → <strong>Left</strong>. Now at A.
+- Step 5: percept (A, Clean) → <strong>Right</strong>. Now at B.
+The agent oscillates forever, and each move costs a point.</p>
+<p>The failure: from (A, Clean) it cannot distinguish "B is already clean, so stop" from "B is dirty,
+go there". The percept does not contain that information, so no rule can supply it.</p>
+<p>Model-based fix: add internal state <code>cleaned[A]</code>, <code>cleaned[B]</code>, initialised false, updated on Suck
+in the current square. New rule: <code>if Clean and cleaned[A] and cleaned[B] then NoOp</code>. The state
+carries the information the sensor does not.</p>
+<p><strong>2.6</strong> Take \(P(\text{rain}) = 0.3\) and utilities: dry and unencumbered \(= 10\); dry with umbrella
+\(= 7\); wet \(= 0\); carrying an umbrella in the sun is already accounted for in the \(7\).</p>
+<p>Taking the umbrella: always dry → \(U = 7\).
+Not taking: \(0.7 \times 10 + 0.3 \times 0 = 7\).
+So at \(P = 0.3\) the two actions tie. In general, with \(p = P(\text{rain})\):
+\[U(\text{no umbrella}) = 10(1-p) + 0 \cdot p = 10 - 10p\]
+Set \(10 - 10p = 7\): \(p = 0.3\). So the decision flips at exactly \(p = 0.3\) — take the umbrella
+above it, leave it below. The exercise's real lesson is that the threshold is a <em>computed</em>
+quantity, not a matter of taste, once the utilities are fixed.</p>
+<p><strong>2.7</strong> Goal-based taxi: the goal is "passenger at destination". It will reach the destination,
+but among the many routes it takes the first one search returns. If that route is through a
+residential street at speed, it satisfies the goal and terrifies the passenger; if it is the
+shortest by distance but crosses a congestion hotspot, it satisfies the goal and takes twice as
+long.
+The utility-based agent ranks the routes: it will accept a slightly longer route for a large gain
+in safety and comfort, and it will reject a route whose expected delay is high even though its
+distance is short. Concretely, it computes expected utility per route and picks the maximum,
+which means it can trade a little time for a lot of comfort — something the goal test cannot
+express, because "at the destination" is binary.</p>
+<p><strong>2.8</strong> "User clicked" as the critic's standard produces at least two failures:
+1. <strong>Clickbait.</strong> The agent learns that sensational or misleading recommendations get clicks, so
+   it recommends them. The user's actual objective (useful information) is harmed while the
+   measured objective improves. The critic is measuring attention, not satisfaction.
+2. <strong>Feedback-loop narrowing.</strong> The agent only ever shows what has been clicked before, so it
+   never gathers evidence about items it has not shown. Recommendations collapse onto a narrow
+   set and the user's interests outside it are never discovered. Here the critic is fine but the
+   <em>problem generator</em> is absent.</p>
+<p>Change the critic: measure a delayed, harder-to-game signal (retention, explicit ratings,
+post-consumption satisfaction), add a fairness or diversity term, and log a counterfactual so the
+agent can evaluate recommendations it did not make. In the language of section 2.6.6, the critic
+must have access to a standard the performance element cannot manipulate.</p>
+<p><strong>2.9</strong> <strong>The claim is true.</strong> Proof: in a fully observable, deterministic, episodic environment,
+the optimal action depends only on the current percept. Justification, part by part:
+- <em>Fully observable</em> means the percept determines the relevant state, so no internal state can add
+  information.
+- <em>Deterministic</em> means the consequence of each action is known given the state, so no expectation
+  is needed.
+- <em>Episodic</em> means the action has no effect on future episodes, so no lookahead is needed.</p>
+<p>Therefore the optimal policy is a function from percepts to actions, and a table of
+condition–action rules indexed by percept realises it exactly. A simple reflex agent with that
+table is optimal.
+Two caveats worth stating: the table may be exponentially large in the number of percepts (so
+"can be optimal" is not "is practical"), and the argument fails if the performance measure is
+defined across episodes — which would make the environment sequential after all.</p><div class="complete-bar" data-complete="solutions"><button class="btn" data-mark>Mark chapter as complete</button><span data-mark-label>Progress is stored in this browser only.</span></div>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="references.html"><span class="dir">previous</span><span class="t">References and Source Register</span></a><span class="empty"></span></nav>
+    </div>
+
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

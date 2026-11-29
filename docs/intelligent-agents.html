@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligent Agents — AI: A Complete Course</title>
+<meta name="description" content="Agents, percepts, rationality, PEAS descriptions, the seven dimensions of task environments, and the five agent architectures.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html" aria-current="page"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="curriculum.html">Part I</a><span class="sep" aria-hidden="true">/</span><span>Chapter 2</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<div class="page-head">
+  <p class="eyebrow">Part I · Foundations of Intelligence</p>
+  <h1>Intelligent Agents</h1>
+  <p class="dek">Agents, percepts, rationality, PEAS descriptions, the seven dimensions of task environments, and the five agent architectures.</p>
+  <div class="meta-row"><span class="chip chip--accent">Chapter 2</span><a class="chip" href="what-is-ai.html">Requires Ch 1</a><span class="chip">1 source document</span></div>
+</div><div class="box box--objectives"><span class="box-title">Learning objectives</span><ul><li>Define agent, percept, percept sequence, agent function and agent program, and explain the difference between the last two.</li><li>Explain rationality, and why rationality is not omniscience and not perfection.</li><li>Write a PEAS description for a given task environment.</li><li>Classify an environment along all seven dimensions and explain what each classification implies for agent design.</li><li>Describe the five agent architectures and state which environment properties force each additional component.</li><li>Explain exploration versus exploitation in learning agents.</li></ul></div><div class="box box--prereq"><span class="box-title">Before you start</span><p>This chapter assumes <a href="what-is-ai.html">Chapter 1: What Artificial Intelligence Is</a>.</p></div><h2 id="21-from-ai-to-an-agent">2.1 From AI to an agent</h2>
+<p>Chapter 1 ended with the definition this book uses: AI is the study of how to make agents that
+act rationally. This chapter makes the word <em>agent</em> precise, because every later chapter is
+about some agent doing something — searching, proving, estimating, learning — and the vocabulary
+introduced here is the vocabulary those chapters use.</p>
+<h3 id="211-the-agent-and-the-environment">2.1.1 The agent and the environment</h3>
+<p>An <strong>agent</strong> is anything that can be viewed as perceiving its environment through <strong>sensors</strong>
+and acting upon that environment through <strong>actuators</strong>.</p>
+<p>That is deliberately minimal. A thermostat qualifies: its sensor is a thermometer, its actuator
+a switch. So does a human, a chess program, and a self-driving car. Making the definition this
+broad is useful because it lets one theory of decision-making cover all of them.</p>
+<p>The interaction is a loop, and the loop is the thing to hold in your head for the rest of the
+book.</p>
+<figure>
+<svg viewBox="0 0 600 240" role="img" aria-label="The agent-environment loop: environment produces percepts, agent produces actions">
+  <rect x="40" y="80" width="180" height="90" rx="10" fill="#f4f2ec" stroke="#c3bcaa" stroke-width="1.5"/>
+  <text x="130" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#3d4453" font-family="ui-sans-serif, system-ui">ENVIRONMENT</text>
+  <text x="130" y="134" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">state s, other agents,</text>
+  <text x="130" y="148" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">dynamics, uncertainty</text>
+
+  <rect x="380" y="80" width="180" height="90" rx="10" fill="#e8f0f6" stroke="#1f5f8b" stroke-width="1.5"/>
+  <text x="470" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#1f5f8b" font-family="ui-sans-serif, system-ui">AGENT</text>
+  <text x="470" y="134" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">program + architecture</text>
+
+  <path d="M 220 105 L 370 105" stroke="#1f5f8b" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="295" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1f5f8b" font-family="ui-sans-serif, system-ui">percept</text>
+  <text x="295" y="122" text-anchor="middle" font-size="9" fill="#6b7385" font-family="ui-sans-serif, system-ui">sensors</text>
+
+  <path d="M 370 148 L 220 148" stroke="#8a4b1f" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="295" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#8a4b1f" font-family="ui-sans-serif, system-ui">action</text>
+  <text x="295" y="185" text-anchor="middle" font-size="9" fill="#6b7385" font-family="ui-sans-serif, system-ui">actuators</text>
+
+  <text x="300" y="45" text-anchor="middle" font-size="11" fill="#6b7385" font-family="ui-sans-serif, system-ui">The agent never sees the state; it sees a percept that depends on the state.</text>
+  <text x="300" y="215" text-anchor="middle" font-size="11" fill="#6b7385" font-family="ui-sans-serif, system-ui">The action changes the state, which changes the next percept.</text>
+
+  <defs>
+    <marker id="ar1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1f5f8b"/></marker>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#8a4b1f"/></marker>
+  </defs>
+</svg>
+<figcaption><b>Figure 2.1</b> The agent–environment loop. The single most consequential fact
+about this diagram is the gap in the top arrow: the percept is a function of the state, not the
+state itself. Everything in Part IV exists because of that gap.</figcaption>
+</figure>
+
+<h3 id="212-percepts-and-percept-sequences">2.1.2 Percepts and percept sequences</h3>
+<p>A <strong>percept</strong> is the agent's perceptual input at a particular instant. A <strong>percept sequence</strong> is
+the complete history of everything the agent has ever perceived.</p>
+<p>The distinction is not pedantic. A thermostat acting on the current temperature is a different
+agent from one acting on the last hour of temperatures, even though both use the same sensor.
+The first cannot detect a trend; the second can. Which is appropriate depends on the environment,
+and section 2.5 is about exactly that.</p>
+<h3 id="213-a-tiny-world-the-vacuum-cleaner">2.1.3 A tiny world: the vacuum cleaner</h3>
+<p>The standard toy environment, and the smallest one that shows why the distinctions in this
+chapter matter.</p>
+<p>Two squares, A and B. Each is either <strong>Dirty</strong> or <strong>Clean</strong>. The agent can be in one square. It
+can <strong>Left</strong>, <strong>Right</strong>, <strong>Suck</strong>, or <strong>NoOp</strong>. The performance measure is one point per clean
+square per time step, minus one point per move.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>In this world</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td>(agent position, dirt in A, dirt in B) — 8 states</td>
+</tr>
+<tr>
+<td>Percept</td>
+<td>(position, dirt status of that square) — 4 possible percepts</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Left, Right, Suck, NoOp</td>
+</tr>
+<tr>
+<td>Goal test</td>
+<td>both squares clean</td>
+</tr>
+<tr>
+<td>Path cost</td>
+<td>1 per move, plus 1 per wasted action</td>
+</tr>
+</tbody>
+</table></div>
+<p>A percept is <em>local</em>: standing in A, the agent cannot see B. That single fact makes the
+environment partially observable, and section 2.6 shows that this one property is what forces
+the agent to carry an internal model.</p>
+<h2 id="22-agent-function-and-agent-program">2.2 Agent function and agent program</h2>
+<h3 id="221-the-two-objects">2.2.1 The two objects</h3>
+<p>These are constantly confused, and the confusion hides the central difficulty of the field.</p>
+<div class="box box--def"><span class="box-title">Agent function and agent program</span><p>The <strong>agent function</strong> is the abstract mathematical mapping from percept sequences to actions:</p>
+<p>\[f : \mathcal{P}^{\*} \longrightarrow \mathcal{A}\]</p>
+<p>where \(\mathcal{P}^{\*}\) is the set of all finite percept sequences and \(\mathcal{A}\) the set of
+actions.</p>
+<p>The <strong>agent program</strong> is the concrete implementation that runs on the agent's architecture and
+produces the same mapping, using finite storage.</p></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Agent function</th>
+<th>Agent program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature</td>
+<td>Abstract specification</td>
+<td>Executable mechanism</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>The whole percept sequence</td>
+<td>The current percept (plus internal state)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>May be astronomically large, or infinite</td>
+<td>Must be computationally feasible</td>
+</tr>
+<tr>
+<td>Written in</td>
+<td>Mathematics</td>
+<td>A programming language, running on hardware</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="222-why-a-lookup-table-is-not-an-answer">2.2.2 Why a lookup table is not an answer</h3>
+<p>The obvious implementation of the agent function is a table: for every percept sequence, the
+action. It is always correct by construction and always useless in practice.</p>
+<p>Consider the vacuum world with a life of 1000 time steps. Each step the agent perceives one of
+four percepts, so there are \(4^{1000}\) percept sequences — a number with about 600 digits. The
+table cannot be stored, and it cannot be written.</p>
+<div class="box box--warn"><span class="box-title">The central challenge, stated once</span><p>The agent function is easy to specify and impossible to tabulate. <strong>The real problem of AI is
+not specifying rational behaviour; it is achieving it with a compact program.</strong> Every technique
+in this book — search, logic, probability, learning — is a compression of the agent function.
+That is the thread that connects sixteen chapters.</p></div>
+<h3 id="223-architecture-plus-program">2.2.3 Architecture plus program</h3>
+<p>An agent is a <strong>program</strong> running on an <strong>architecture</strong>:</p>
+<ul>
+<li>the <strong>architecture</strong> is the sensors, actuators and computing platform;</li>
+<li>the <strong>program</strong> implements the decision-making.</li>
+</ul>
+<p>The same program on a faster architecture can make better decisions within a fixed time
+budget — which is the engineering face of <em>limited rationality</em> from Chapter 1.</p>
+<h2 id="23-rationality">2.3 Rationality</h2>
+<h3 id="231-performance-measures-and-how-to-get-them-wrong">2.3.1 Performance measures, and how to get them wrong</h3>
+<p>A rational agent acts to maximise its <strong>performance measure</strong>. Specifying that measure is the
+first design decision, and it is where most real failures originate, because an agent optimises
+what you wrote, not what you meant.</p>
+<div class="box box--example"><span class="box-title">A trap: the badly designed performance measure</span><p>An agent whose measure is "number of clean squares per step" in the vacuum world will, in a
+world with a square that becomes dirty again immediately, learn to sit still on the clean square
+and suck forever — a perfect score and a useless robot.</p>
+<p>The measure must reward the outcome you want <em>in the environment you actually have</em>. If dirt
+regrows, "clean squares per step" is the wrong measure; "total dirt removed" is better; "dirt
+remaining at the end" is better still.</p></div>
+<p>The general lesson: <strong>a performance measure is a specification, and a specification can be
+gamed.</strong> This is the same failure that Chapter 1 described for benchmarks and Chapter 16
+describes for fairness metrics.</p>
+<h3 id="232-the-definition">2.3.2 The definition</h3>
+<div class="box box--def"><span class="box-title">Rational agent</span><p>For each possible percept sequence, a rational agent should select an action that is expected to
+maximise its performance measure, given the evidence provided by the percept sequence and
+whatever built-in knowledge the agent has.</p></div>
+<p>Three words carry the weight: <strong>expected</strong> (the agent may be uncertain, and must act on
+expectation rather than on certainty), <strong>given the percept sequence</strong> (it uses what it has
+perceived, not what is true), and <strong>built-in knowledge</strong> (prior knowledge is legitimate
+evidence).</p>
+<h3 id="233-rationality-is-context-dependent">2.3.3 Rationality is context dependent</h3>
+<p>The same agent can be rational in one environment and irrational in another. A reflex agent that
+sucks whenever it detects dirt is rational in a world where dirt never regrows, and irrational
+in a world where sucking stirs up more dirt.</p>
+<p>This is why section 2.5 exists. You cannot judge an agent without describing its environment.</p>
+<h3 id="234-rationality-is-not-omniscience">2.3.4 Rationality is not omniscience</h3>
+<p>An omniscient agent knows the actual outcome of its actions. A rational agent does not, and does
+not need to.</p>
+<div class="box box--example"><span class="box-title">Rational but unlucky</span><p>Driving home, you check the traffic and take the motorway, which is normally fastest. A lorry
+overturns and you arrive late. Was the decision irrational?</p>
+<p>No. Given the evidence available at the time, it maximised expected performance. Rationality
+maximises <em>expected</em> performance, so a rational agent can fail. Judging decisions by outcomes is
+the standard error of the field, and it has a name: outcome bias.</p></div>
+<h3 id="235-should-the-agent-gather-information">2.3.5 Should the agent gather information?</h3>
+<p>Sometimes the best action is to acquire more percepts before acting. Looking before crossing is
+an action whose value is information.</p>
+<p>This is legitimate rationality, not a delay: information gathering is an action that improves
+the expected value of subsequent actions. Chapter 6 makes the trade-off precise with the notion
+of the <em>value of information</em>; here it is enough to note that a rational agent's action set
+includes actions that change what it knows.</p>
+<h3 id="236-learning-and-autonomy">2.3.6 Learning and autonomy</h3>
+<p>An agent that relies entirely on its designer's prior knowledge is <strong>not autonomous</strong>. An agent
+that learns from its percepts can operate in environments its designer never anticipated.</p>
+<p>A rational agent should learn what its percepts imply, so that it can improve — and, in the
+limit, operate correctly in a novel environment with no prior knowledge at all. That limit is
+<strong>autonomy</strong>, and it is the point of the learning agent in section 2.6.5.</p>
+<h2 id="24-task-environments-and-peas">2.4 Task environments and PEAS</h2>
+<h3 id="241-the-design-principle">2.4.1 The design principle</h3>
+<div class="box box--def"><span class="box-title">Task environment</span><p>The <strong>task environment</strong> is the problem for which the agent is the solution. Its description
+has four parts, remembered as <strong>PEAS</strong>:</p>
+<ul>
+<li><strong>P</strong>erformance measure — what does success mean?</li>
+<li><strong>E</strong>nvironment — where does the agent operate?</li>
+<li><strong>A</strong>ctuators — what can the agent do?</li>
+<li><strong>S</strong>ensors — what can the agent perceive?</li>
+</ul></div>
+<p>The design principle attached to it is worth stating as a rule: <strong>specify the task environment
+before designing the agent.</strong> Every architectural choice in section 2.6 is a <em>consequence</em> of an
+environment property, so getting the description wrong produces an agent that is well built for
+the wrong problem.</p>
+<h3 id="242-worked-peas-an-automated-taxi">2.4.2 Worked PEAS: an automated taxi</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Safe, fast, legal, comfortable, profitable</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>Roads, traffic, pedestrians, passengers, weather, obstacles</td>
+</tr>
+<tr>
+<td><strong>Actuators</strong></td>
+<td>Steering, accelerator, brake, signals, horn, display</td>
+</tr>
+<tr>
+<td><strong>Sensors</strong></td>
+<td>Cameras, GPS, speedometer, sonar, accelerometer, engine sensors</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice what the performance measure does: it contains <strong>conflicts</strong>.</p>
+<ul>
+<li>Speed ↔ safety</li>
+<li>Profit ↔ passenger comfort</li>
+<li>Time ↔ fuel consumption</li>
+</ul>
+<p>Those conflicts are why the taxi needs a <em>utility</em> function rather than a goal test — a point
+that returns in section 2.6.4. A goal-based taxi would have one goal ("reach the destination")
+and no way to trade off the five criteria that actually matter.</p>
+<h3 id="243-a-second-peas-a-medical-diagnosis-agent">2.4.3 A second PEAS: a medical diagnosis agent</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Correct diagnosis, low cost, no missed serious conditions, fast</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>Patient, records, lab results, guidelines</td>
+</tr>
+<tr>
+<td><strong>Actuators</strong></td>
+<td>Screen output, orders for tests, referrals</td>
+</tr>
+<tr>
+<td><strong>Sensors</strong></td>
+<td>Keyboard, test results, imaging</td>
+</tr>
+</tbody>
+</table></div>
+<p>The instructive difference from the taxi is the performance measure's asymmetry. A false
+negative and a false positive are not equally costly, so the measure is not symmetric accuracy —
+which is exactly the issue Chapter 16 raises about fairness metrics.</p>
+<h2 id="25-the-seven-dimensions-of-an-environment">2.5 The seven dimensions of an environment</h2>
+<h3 id="251-why-classify-at-all">2.5.1 Why classify at all</h3>
+<p>Because environment properties determine <strong>what information the agent needs, whether it needs
+memory, whether it must predict, whether it must plan, whether it must learn, and whether it
+must handle uncertainty</strong>. Every one of those is an architectural decision.</p>
+<p>The seven dimensions are these, each a spectrum rather than a binary:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Spectrum</th>
+<th>The architectural consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observability</td>
+<td>Fully ↔ partially observable</td>
+<td>Internal state or model</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>Single ↔ multi-agent</td>
+<td>Modelling other agents' objectives</td>
+</tr>
+<tr>
+<td>Determinism</td>
+<td>Deterministic ↔ stochastic</td>
+<td>Prediction, probability</td>
+</tr>
+<tr>
+<td>Time structure</td>
+<td>Episodic ↔ sequential</td>
+<td>Planning ahead</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>Static ↔ dynamic</td>
+<td>Real-time response</td>
+</tr>
+<tr>
+<td>State space</td>
+<td>Discrete ↔ continuous</td>
+<td>Representation and search method</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>Known ↔ unknown</td>
+<td>Exploration, learning</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="252-fully-versus-partially-observable">2.5.2 Fully versus partially observable</h3>
+<p><strong>Fully observable</strong>: the sensors give access to the complete state relevant to the decision.
+<strong>Partially observable</strong>: they give an incomplete or noisy picture, and information is hidden.</p>
+<p>The source adds a qualification that is easy to miss and important: <strong>observability is relative
+to the information relevant to the decision and the performance measure</strong>. A chess program sees the whole board and is fully observable; a poker
+player does not see the opponents' cards. But a taxi need not know the engine temperature to
+choose a route, so its environment is fully observable <em>with respect to that decision</em>.</p>
+<p>The consequence is the first architectural requirement: <strong>partially observable environments force
+the agent to keep internal state</strong> — a model of what the world is probably like, given what it
+has seen.</p>
+<h3 id="253-single-agent-versus-multi-agent">2.5.3 Single agent versus multi-agent</h3>
+<p>An agent is in a multi-agent environment when other entities must be modelled <strong>as agents</strong> —
+that is, as things with their own performance measures.</p>
+<p>The source's example is sharp: driving involves cars that <strong>cooperate</strong> to avoid collisions and
+<strong>compete</strong> for parking spaces. So a real traffic environment is <em>partially cooperative and
+partially competitive</em>, and a chess environment is purely competitive.</p>
+<div class="box box--plain"><span class="box-title">The question that decides it</span><p><em>When does another entity need to be modelled as an agent rather than simply as part of the
+environment?</em> The test is whether its behaviour depends on your behaviour. A pedestrian who
+reacts to your car is an agent; a rock is not. Modelling a reactive entity as a fixed part of
+the environment is the classic cause of an agent that is surprised.</p></div>
+<p>Multi-agent environments are what make Chapter 6 necessary: when another entity is maximising
+its own measure, the best action depends on what it will do, which depends on what it thinks you
+will do.</p>
+<h3 id="254-deterministic-versus-stochastic">2.5.4 Deterministic versus stochastic</h3>
+<p>If the next state is <strong>exactly determined</strong> by the current state and the action, the environment
+is deterministic. If there are multiple possible outcomes, it is stochastic.</p>
+<p>The source makes a subtle point that repays attention: <strong>partial observability can make a
+deterministic world appear stochastic to the agent.</strong> If a die is rolled behind a screen, the
+world is deterministic and unknown; to the agent it looks random.</p>
+<p>Two consequences follow. First, an agent may need probability even in a deterministic world,
+because its <em>knowledge</em> is incomplete. Second, "the real world is partially stochastic due to
+hidden variables" is a statement about the agent's model, not necessarily about physics.</p>
+<h3 id="255-episodic-versus-sequential">2.5.5 Episodic versus sequential</h3>
+<p>In an <strong>episodic</strong> environment the agent's experience divides into independent episodes: the
+quality of a decision in one episode does not affect the next. In a <strong>sequential</strong> environment
+the current action affects all future decisions.</p>
+<p>The source's example is a classification robot on a conveyor belt: part 1 is inspected and
+accepted or rejected, then part 2, independently. Nothing carries over.</p>
+<p>The consequence is the cleanest in the chapter:</p>
+<ul>
+<li><strong>Episodic</strong>: no need to think ahead. Choose the best action for this episode.</li>
+<li><strong>Sequential</strong>: planning becomes important, because today's action changes tomorrow's options.</li>
+</ul>
+<p>Everything in Parts II and IV is about sequential environments, because that is where lookahead
+earns its keep.</p>
+<h3 id="256-static-versus-dynamic">2.5.6 Static versus dynamic</h3>
+<p><strong>Static</strong>: the world does not change while the agent is deciding. <strong>Dynamic</strong>: it does.</p>
+<p>The source's three examples are well chosen and worth keeping: a <strong>crossword</strong> is static, <strong>chess
+with a clock</strong> is <em>semidynamic</em> (the world does not change, but the score does), and a <strong>taxi</strong>
+is dynamic.</p>
+<p>The consequence: in a dynamic environment the agent must respond in real time, so it cannot
+search until it finds the optimal action — it must decide within a deadline. This is the direct
+source of the cutoff search of Chapter 6.</p>
+<h3 id="257-discrete-versus-continuous">2.5.7 Discrete versus continuous</h3>
+<p>Discrete environments have a finite (or countable) number of states, actions and percepts;
+continuous ones do not. Chess is discrete; a taxi's position, velocity, steering angle and time
+are continuous.</p>
+<p>The source's precise point: <strong>discreteness applies not only to the state, but also to time,
+percepts and actions.</strong> Chess with a clock has continuous time and discrete moves; a robot arm
+has continuous state, continuous action and continuous time.</p>
+<p>The consequence is representational: continuous spaces cannot be enumerated, so search must be
+replaced by optimisation or discretisation.</p>
+<h3 id="258-known-versus-unknown">2.5.8 Known versus unknown</h3>
+<p>This is the dimension most often confused with observability, and the source draws the
+distinction precisely: <strong>known/unknown is about knowledge of the environment's dynamics, not
+visibility of its state.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Known dynamics</th>
+<th>Unknown dynamics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fully observable</strong></td>
+<td>Chess — you see everything and know the rules</td>
+<td>A new video game — you see the screen but not what the buttons do</td>
+</tr>
+<tr>
+<td><strong>Partially observable</strong></td>
+<td>Solitaire — rules known, hidden cards</td>
+<td>A new card game with hidden rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unknown dynamics force the agent to <strong>explore</strong>: to take actions whose outcome is uncertain in
+order to learn the rules. That is the exploration problem of section 2.6.5.</p>
+<h3 id="259-the-hardest-environment">2.5.9 The hardest environment</h3>
+<p>The source names it: <strong>partially observable, multi-agent, stochastic, sequential, dynamic,
+continuous and unknown</strong>.</p>
+<p>That is, almost exactly, driving in traffic — which is why autonomous driving is hard, and why
+each of the seven properties maps to a specific technique you will meet later:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What it forces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partially observable</td>
+<td>A belief state (Ch 13)</td>
+</tr>
+<tr>
+<td>Multi-agent</td>
+<td>Game-theoretic reasoning (Ch 6)</td>
+</tr>
+<tr>
+<td>Stochastic</td>
+<td>Probability (Ch 12)</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td>Planning and lookahead (Ch 4–6)</td>
+</tr>
+<tr>
+<td>Dynamic</td>
+<td>Real-time cutoff (Ch 6.5)</td>
+</tr>
+<tr>
+<td>Continuous</td>
+<td>Optimisation, not enumeration (Ch 15)</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>Learning and exploration (Ch 15)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="26-agent-architectures">2.6 Agent architectures</h2>
+<h3 id="261-the-ladder">2.6.1 The ladder</h3>
+<p>The source presents four classic architectures plus the learning agent, and the important thing
+is that they form a ladder: each level adds a component that the previous level lacks, and each
+addition is forced by an environment property.,</p>
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="Ladder of agent architectures, each adding one component">
+  <rect x="30" y="240" width="150" height="46" rx="7" fill="#e7f2eb" stroke="#2f6b46" stroke-width="1.5"/>
+  <text x="105" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6b46" font-family="ui-sans-serif, system-ui">Simple reflex</text>
+  <text x="105" y="277" text-anchor="middle" font-size="9" fill="#6b7385" font-family="ui-sans-serif, system-ui">condition → action</text>
+
+  <rect x="180" y="180" width="150" height="46" rx="7" fill="#e8f0f6" stroke="#1f5f8b" stroke-width="1.5"/>
+  <text x="255" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5f8b" font-family="ui-sans-serif, system-ui">Model-based</text>
+  <text x="255" y="217" text-anchor="middle" font-size="9" fill="#6b7385" font-family="ui-sans-serif, system-ui">+ internal state</text>
+
+  <rect x="320" y="120" width="150" height="46" rx="7" fill="#f7ede4" stroke="#8a4b1f" stroke-width="1.5"/>
+  <text x="395" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4b1f" font-family="ui-sans-serif, system-ui">Goal-based</text>
+  <text x="395" y="157" text-anchor="middle" font-size="9" fill="#6b7385" font-family="ui-sans-serif, system-ui">+ goals, planning</text>
+
+  <rect x="400" y="56" width="170" height="46" rx="7" fill="#fbf1dd" stroke="#8a5a12" stroke-width="1.5"/>
+  <text x="485" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a12" font-family="ui-sans-serif, system-ui">Utility-based</text>
+  <text x="485" y="93" text-anchor="middle" font-size="9" fill="#6b7385" font-family="ui-sans-serif, system-ui">+ utility, expectation</text>
+
+  <path d="M 130 238 L 175 228" stroke="#c3bcaa" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M 285 178 L 315 168" stroke="#c3bcaa" stroke-width="1.5" marker-end="url(#ar3)"/>
+  <path d="M 425 118 L 445 104" stroke="#c3bcaa" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+  <text x="30" y="30" font-size="11" font-weight="700" fill="#3d4453" font-family="ui-sans-serif, system-ui">Each step adds one component, and one environment property forces it</text>
+  <text x="30" y="48" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">partial observability → state;  long-horizon objective → goals;  competing criteria + uncertainty → utility</text>
+
+  <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c3bcaa"/></marker></defs>
+</svg>
+<figcaption><b>Figure 2.2</b> The architecture ladder. Read it as a table of "which environment
+property forces which component", not as a ranking: a simple reflex agent is the right design for
+a simple fully observable world.</figcaption>
+</figure>
+
+<h3 id="262-simple-reflex-agents">2.6.2 Simple reflex agents</h3>
+<p>These select actions on the basis of the <strong>current percept only</strong>, ignoring the rest of the
+percept history, using condition–action rules.</p>
+<div class="pseudo"><div class="pseudo-head"><span class="pname">SIMPLE-REFLEX-AGENT</span><span class="pmeta">input: percept &middot; output: action</span></div><pre><code>function SIMPLE-REFLEX-AGENT(percept) returns an action
+    persistent: rules, a set of condition–action rules
+    state ← INTERPRET-INPUT(percept)
+    rule ← RULE-MATCH(state, rules)
+    if rule is null then return NO-OP
+    else return rule.ACTION</code></pre></div>
+<p><strong>When it works.</strong> Fully observable environments where the correct action depends only on the
+current situation. The thermostat is the canonical example, and it is genuinely the right design.</p>
+<p><strong>Why it fails.</strong> Consider the vacuum world with a local percept: the agent knows whether <em>this</em>
+square is dirty, but not the other. A reflex rule "if dirty then suck" cleans the square it is
+standing on, and then the agent has no way to decide where to go, because both moves look
+identical from its percept. The source states the consequence directly: <strong>without location
+information</strong>, the agent cannot tell that it has already cleaned a square, and oscillates.</p>
+<p>The failure is not a bad rule. It is missing information, which no rule can supply.</p>
+<h3 id="263-model-based-reflex-agents">2.6.3 Model-based reflex agents</h3>
+<p>The fix is to keep <strong>internal state</strong>: a record of the unobservable parts of the world, updated
+as percepts arrive.</p>
+<div class="pseudo"><div class="pseudo-head"><span class="pname">MODEL-BASED-REFLEX-AGENT</span><span class="pmeta">input: percept &middot; output: action</span></div><pre><code>function MODEL-BASED-REFLEX-AGENT(percept) returns an action
+    persistent: state, the agent&#x27;s current conception of the world
+                model,   how the next state depends on the current state and action
+                rules,   a set of condition–action rules
+    state ← UPDATE-STATE(state, action, percept, model)
+    rule  ← RULE-MATCH(state, rules)
+    if rule is null then return NO-OP
+    else return rule.ACTION</code></pre></div>
+<p>Two components are new, and they are different things:</p>
+<ul>
+<li>the <strong>transition model</strong>: what the world does when the agent acts;</li>
+<li>the <strong>sensor model</strong>: what the agent's sensors report about the world.</li>
+</ul>
+<p>The source asks the right question about this: <em>but what does "state" mean?</em> It means <strong>the agent's best estimate of the world</strong>, not the world. In a
+deterministic, fully observable world the estimate can be exact. In a partially observable world
+it is a belief — and Chapter 13's Bayesian networks are precisely a language for writing that
+belief down.</p>
+<p>The source then adds a warning that anticipates the whole of Part III: <strong>the model is not
+enough</strong>. Knowing the current state does not tell you what to aim for.</p>
+<h3 id="264-goal-based-agents">2.6.4 Goal-based agents</h3>
+<p>A <strong>goal</strong> is a description of a desirable situation. A goal-based agent keeps goal information
+alongside state, and chooses actions that lead to the goal — which requires <strong>search</strong> and
+<strong>planning</strong>.</p>
+<div class="pseudo"><div class="pseudo-head"><span class="pname">GOAL-BASED-AGENT</span><span class="pmeta">input: percept &middot; output: action</span></div><pre><code>function GOAL-BASED-AGENT(percept) returns an action
+    persistent: state, model, goals, plan
+    state ← UPDATE-STATE(state, action, percept, model)
+    if plan is empty or plan is no longer valid for state then
+        plan ← SEARCH-FOR-PLAN(state, goals, model)
+    if plan is empty then return NO-OP
+    action ← FIRST(plan);  plan ← REST(plan)
+    return action</code></pre></div>
+<p><strong>Why goals are better than rules.</strong> A goal specifies <em>what</em> to achieve and leaves <em>how</em> open.
+The same goal-based agent can reach a goal by a route its designer never considered, because it
+computes the route rather than being given it. This is the flexibility that Parts II and III buy.</p>
+<p><strong>Why goals are still not enough.</strong> The source states it exactly: <strong>a goal gives only a binary
+distinction</strong> — achieved or not. Real decisions have competing criteria, and
+among the many ways to reach a goal, some are much better than others.</p>
+<h3 id="265-utility-based-agents">2.6.5 Utility-based agents</h3>
+<p>A <strong>utility function</strong> maps a state (or a sequence of states) to a real number expressing how
+good it is. A utility-based agent chooses the action that maximises <strong>expected utility</strong>.</p>
+<p>This is the architecture Chapter 1's definition points to, and the source gives the reason
+plainly: with competing criteria, a goal test cannot express the trade-off.</p>
+<div class="box box--example"><span class="box-title">Should I take an umbrella?</span><p>You are leaving for the day. The sky is cloudy. Your criteria conflict: staying dry matters,
+carrying weight is a nuisance, and being seen with an umbrella on a sunny day is mildly
+embarrassing.</p>
+<p>A goal-based agent has one goal — "stay dry" — and always takes the umbrella. A utility-based
+agent assigns numbers: dry and unencumbered is best; dry and carrying an umbrella is slightly
+worse; wet is much worse. Then it weights each outcome by its probability given the cloudy sky
+and picks the action with the highest expected value.</p>
+<p>\[a^{\ast} = \arg\max_{a} \sum_{o} P(o \mid \text{cloudy}, a)\, U(o)\]</p>
+<p>The answer depends on the numbers, and that is the point: the utility function makes the
+trade-off explicit and inspectable instead of hiding it in a rule.</p></div>
+<p><strong>What this costs.</strong> Two things, and both are real. You must specify a utility function, which
+is often harder than specifying a goal. And you must have probabilities, which means Part IV.</p>
+<h3 id="266-learning-agents">2.6.6 Learning agents</h3>
+<p>Every architecture above assumes the agent's program is correct when it is installed. A
+<strong>learning agent</strong> improves it from experience, and the source's framing of the four components
+is the standard one.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Performance element</strong></td>
+<td>Selects actions — this is the agent from the previous sections</td>
+</tr>
+<tr>
+<td><strong>Critic</strong></td>
+<td>Judges the agent's actions against a fixed performance standard and reports</td>
+</tr>
+<tr>
+<td><strong>Learning element</strong></td>
+<td>Uses the critic's feedback to modify the performance element</td>
+</tr>
+<tr>
+<td><strong>Problem generator</strong></td>
+<td>Suggests exploratory actions that may be suboptimal now but informative later</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pseudo"><div class="pseudo-head"><span class="pname">LEARNING-AGENT</span><span class="pmeta">the four components and their wiring</span></div><pre><code>function LEARNING-AGENT(percept) returns an action
+    persistent: performance, critic, learning, problemgen, lastAction
+    feedback ← critic(percept, lastAction)          // how good was that?
+    performance ← learning(performance, feedback)   // improve the policy
+    nextAction ← performance(percept)               // act
+    exploratory ← problemgen(percept)               // is there something worth trying?
+    lastAction ← CHOOSE(nextAction, exploratory)
+    return lastAction</code></pre></div>
+<p>The <strong>critic</strong> is what makes learning possible, and it is worth being precise: the critic must
+have access to a performance standard the performance element does not. In a game, the critic is
+the final score. In a recommendation system, the critic is engagement data. If the critic is
+wrong, the agent learns the wrong thing efficiently — the mechanism behind Chapter 16's fairness
+problems.</p>
+<h3 id="267-exploration-versus-exploitation">2.6.7 Exploration versus exploitation</h3>
+<p>The <strong>problem generator</strong> exists to resolve a genuine tension:</p>
+<ul>
+<li><strong>Exploitation</strong>: take the action you currently believe is best.</li>
+<li><strong>Exploration</strong>: take an action that looks worse now, in order to learn something that makes
+  future actions better.</li>
+</ul>
+<p>This is not a heuristic; it is a trade-off with a formal structure. Exploit always and you never
+discover that a better action exists; explore always and you never use what you know. Every
+learning system faces it, from a robot mapping a building to a recommender deciding which
+new item to show.</p>
+<div class="box box--check"><span class="box-title">Knowledge check</span><p>A simple reflex agent and a model-based reflex agent are given the same fully observable vacuum
+world. Will they behave identically?</p>
+<details class="reveal"><summary>Show answer</summary><div class="reveal-body">
+Yes, in behaviour — the model-based agent's internal state will always equal the true state,
+because the sensors reveal it, so its rules fire on the same information. The model-based agent
+is still the better design if the environment later becomes partially observable, but in a fully
+observable world the extra machinery buys nothing. This is why the ladder is a ladder of
+*requirements*, not of quality.
+</div></details></div>
+<h2 id="27-chapter-recap">2.7 Chapter recap</h2>
+<ul>
+<li>An agent perceives through sensors and acts through actuators. The percept is a function of the
+  state, not the state — that gap drives Part IV.</li>
+<li>The <strong>agent function</strong> maps percept sequences to actions; the <strong>agent program</strong> implements it.
+  A lookup table is correct and impossible, so the real problem of AI is compression of the
+  agent function into a compact program.</li>
+<li>A <strong>rational agent</strong> maximises <em>expected</em> performance given its percept sequence and built-in
+  knowledge. It can be rational and still fail; it is not omniscient.</li>
+<li><strong>PEAS</strong> describes a task environment: performance, environment, actuators, sensors. Specify it
+  before designing the agent.</li>
+<li>Environments vary along seven dimensions, and each classification implies an architectural
+  requirement: partial observability → state; multi-agent → game reasoning; stochastic →
+  probability; sequential → planning; dynamic → real-time; continuous → optimisation; unknown →
+  exploration.</li>
+<li>The architecture ladder is <strong>simple reflex → model-based → goal-based → utility-based</strong>, each
+  adding the component its environment demands, with the <strong>learning agent</strong> wrapping any of them.</li>
+</ul>
+<h2 id="28-exercises">2.8 Exercises</h2>
+<ol class="exercises">
+<li>Write the PEAS description for (a) a spam filter, (b) a web-search engine, (c) a robotic
+warehouse picker. For each, identify one conflict inside the performance measure.
+<span class="difficulty difficulty--basic">basic</span></li>
+
+<li>Classify the following along all seven environment dimensions and justify each: (a) playing
+chess against a computer, (b) a medical diagnosis system, (c) a robot vacuum in a house with a
+pet, (d) an image classifier on a fixed test set. <span class="difficulty difficulty--basic">basic</span></li>
+
+<li>Explain why a lookup table for the agent function is correct by construction but
+unimplementable. Compute the size of the table for a world with 4 percepts and a horizon of 10
+steps. <span class="difficulty difficulty--basic">basic</span></li>
+
+<li>A student says: "In a deterministic world, an agent never needs probability." Using the
+source's point about hidden variables, construct a counter-example and identify which environment
+dimension the student has confused. <span class="difficulty difficulty--inter">intermediate</span></li>
+
+<li>Design a simple reflex agent for the vacuum world with a *local* percept, and show by tracing
+two time steps that it fails. Then modify it into a model-based agent that succeeds, and state
+exactly what internal state you added. <span class="difficulty difficulty--inter">intermediate</span></li>
+
+<li>For the umbrella example in section 2.6.5, choose plausible numbers for \(P(\text{rain})\),
+the three utilities, and compute the expected utility of taking and not taking the umbrella.
+Then find the probability at which the decision flips. <span class="difficulty difficulty--inter">intermediate</span></li>
+
+<li>A goal-based agent and a utility-based agent are both placed in the taxi environment.
+Describe a situation where the goal-based agent reaches the goal but behaves badly, and say what
+the utility-based agent does instead. <span class="difficulty difficulty--adv">advanced</span></li>
+
+<li>The critic in a learning agent uses "user clicked the recommendation" as its performance
+standard. Give two distinct ways this produces an agent that is bad by the user's own standard,
+and state how you would change the critic. <span class="difficulty difficulty--adv">advanced</span></li>
+
+<li>Prove or disprove: in a fully observable, deterministic, episodic environment, a simple reflex
+agent can be optimal. <span class="difficulty difficulty--adv">advanced</span></li>
+</ol>
+<div class="box box--source"><span class="box-title">Where this chapter comes from</span><p><code>MTech_AI_3</code> pages 2–57. Sections 2.6.2 to 2.6.5 expand the source's four architecture slides
+with the standard pseudocode forms; the utility formula in section 2.6.5 is the standard
+expected-utility expression and is labelled as such. The PEAS table for medical diagnosis
+(section 2.4.3) is an addition: the source gives only the taxi example.</p></div><div class="box box--source"><span class="box-title">Source material</span><ul><li><code>MTech_AI_3</code>, pp. 1-57</li></ul></div><div class="complete-bar" data-complete="intelligent-agents"><button class="btn" data-mark>Mark chapter as complete</button><span data-mark-label>Progress is stored in this browser only.</span></div>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="what-is-ai.html"><span class="dir">previous</span><span class="t">What Artificial Intelligence Is</span></a><a class="next" href="problem-formulation.html"><span class="dir">next</span><span class="t">Formulating Problems for Search</span></a></nav>
+    </div>
+<aside class="toc-rail" aria-label="On this page"><h2>On this page</h2><ol><li class="lvl2"><a href="#21-from-ai-to-an-agent">2.1 From AI to an agent</a></li><li class="lvl3"><a href="#211-the-agent-and-the-environment">2.1.1 The agent and the environment</a></li><li class="lvl3"><a href="#212-percepts-and-percept-sequences">2.1.2 Percepts and percept sequences</a></li><li class="lvl3"><a href="#213-a-tiny-world-the-vacuum-cleaner">2.1.3 A tiny world: the vacuum cleaner</a></li><li class="lvl2"><a href="#22-agent-function-and-agent-program">2.2 Agent function and agent program</a></li><li class="lvl3"><a href="#221-the-two-objects">2.2.1 The two objects</a></li><li class="lvl3"><a href="#222-why-a-lookup-table-is-not-an-answer">2.2.2 Why a lookup table is not an answer</a></li><li class="lvl3"><a href="#223-architecture-plus-program">2.2.3 Architecture plus program</a></li><li class="lvl2"><a href="#23-rationality">2.3 Rationality</a></li><li class="lvl3"><a href="#231-performance-measures-and-how-to-get-them-wrong">2.3.1 Performance measures, and how to get them wrong</a></li><li class="lvl3"><a href="#232-the-definition">2.3.2 The definition</a></li><li class="lvl3"><a href="#233-rationality-is-context-dependent">2.3.3 Rationality is context dependent</a></li><li class="lvl3"><a href="#234-rationality-is-not-omniscience">2.3.4 Rationality is not omniscience</a></li><li class="lvl3"><a href="#235-should-the-agent-gather-information">2.3.5 Should the agent gather information?</a></li><li class="lvl3"><a href="#236-learning-and-autonomy">2.3.6 Learning and autonomy</a></li><li class="lvl2"><a href="#24-task-environments-and-peas">2.4 Task environments and PEAS</a></li><li class="lvl3"><a href="#241-the-design-principle">2.4.1 The design principle</a></li><li class="lvl3"><a href="#242-worked-peas-an-automated-taxi">2.4.2 Worked PEAS: an automated taxi</a></li><li class="lvl3"><a href="#243-a-second-peas-a-medical-diagnosis-agent">2.4.3 A second PEAS: a medical diagnosis agent</a></li><li class="lvl2"><a href="#25-the-seven-dimensions-of-an-environment">2.5 The seven dimensions of an environment</a></li><li class="lvl3"><a href="#251-why-classify-at-all">2.5.1 Why classify at all</a></li><li class="lvl3"><a href="#252-fully-versus-partially-observable">2.5.2 Fully versus partially observable</a></li><li class="lvl3"><a href="#253-single-agent-versus-multi-agent">2.5.3 Single agent versus multi-agent</a></li><li class="lvl3"><a href="#254-deterministic-versus-stochastic">2.5.4 Deterministic versus stochastic</a></li><li class="lvl3"><a href="#255-episodic-versus-sequential">2.5.5 Episodic versus sequential</a></li><li class="lvl3"><a href="#256-static-versus-dynamic">2.5.6 Static versus dynamic</a></li><li class="lvl3"><a href="#257-discrete-versus-continuous">2.5.7 Discrete versus continuous</a></li><li class="lvl3"><a href="#258-known-versus-unknown">2.5.8 Known versus unknown</a></li><li class="lvl3"><a href="#259-the-hardest-environment">2.5.9 The hardest environment</a></li><li class="lvl2"><a href="#26-agent-architectures">2.6 Agent architectures</a></li><li class="lvl3"><a href="#261-the-ladder">2.6.1 The ladder</a></li><li class="lvl3"><a href="#262-simple-reflex-agents">2.6.2 Simple reflex agents</a></li><li class="lvl3"><a href="#263-model-based-reflex-agents">2.6.3 Model-based reflex agents</a></li><li class="lvl3"><a href="#264-goal-based-agents">2.6.4 Goal-based agents</a></li><li class="lvl3"><a href="#265-utility-based-agents">2.6.5 Utility-based agents</a></li><li class="lvl3"><a href="#266-learning-agents">2.6.6 Learning agents</a></li><li class="lvl3"><a href="#267-exploration-versus-exploitation">2.6.7 Exploration versus exploitation</a></li><li class="lvl2"><a href="#27-chapter-recap">2.7 Chapter recap</a></li><li class="lvl2"><a href="#28-exercises">2.8 Exercises</a></li></ol></aside>
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

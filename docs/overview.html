@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Overview — AI: A Complete Course</title>
+<meta name="description" content="How the book is organised and how to use it">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html" aria-current="page"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span>Course Overview</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<p class="dek">What this book covers, what it deliberately does not, and how to read it well.</p>
+
+<h2 id="the-scope-stated-plainly">The scope, stated plainly</h2>
+<p>This book teaches the material in twenty lecture documents for <strong>DS-F-1004, Artificial
+Intelligence</strong>. That material is classical AI, and classical AI is a specific intellectual
+project: build agents that reason. Its questions are:</p>
+<ul>
+<li>How do you represent a problem so that a machine can search it? (Part II)</li>
+<li>How do you represent what you know so that a machine can derive consequences? (Part III)</li>
+<li>How do you represent uncertainty so that a machine can still act? (Part IV)</li>
+<li>How do you improve behaviour from data rather than from specification? (Part V)</li>
+</ul>
+<p>Those four questions are the spine. Everything in the book hangs from them.</p>
+<div class="box box--warn"><span class="box-title">What is not here</span><p>The source documents do not cover machine learning beyond a single deck on neural networks.
+They do not cover planning algorithms, robotics, natural language processing, computer vision,
+multi-agent systems, or reinforcement learning. This book does not fill those gaps with
+invented material. Where a reader would be stranded without a prerequisite — the probability
+axioms before Bayesian networks, the chain rule before backpropagation — the prerequisite is
+supplied and labelled. Where a topic is simply absent from the sources, the absence is recorded
+rather than papered over.</p></div>
+<h2 id="the-shape-of-a-chapter">The shape of a chapter</h2>
+<p>Every chapter follows the same architecture, because a predictable structure is what lets a
+reader learn instead of merely read.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Part of the chapter</th>
+<th>What it does</th>
+<th>Why it is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learning objectives</td>
+<td>States what you will be able to <em>do</em> afterwards</td>
+<td>A chapter you cannot test yourself on is a chapter you have not learned</td>
+</tr>
+<tr>
+<td>Before you start</td>
+<td>Names the chapters this one assumes</td>
+<td>Prevents the most common failure: reading an argument whose premises you do not hold</td>
+</tr>
+<tr>
+<td>Motivation</td>
+<td>The problem the concept exists to solve</td>
+<td>Concepts without a problem are vocabulary</td>
+</tr>
+<tr>
+<td>Intuition</td>
+<td>The idea in plain language, with an analogy</td>
+<td>You cannot formalise what you cannot picture</td>
+</tr>
+<tr>
+<td>Formal definition</td>
+<td>Precise terms, variables, assumptions</td>
+<td>Intuition is not usable in an exam or a proof</td>
+</tr>
+<tr>
+<td>Mathematics</td>
+<td>Derivation, with each step shown</td>
+<td>A formula you cannot derive, you cannot debug</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td>How it works, step by step</td>
+<td>The difference between knowing <em>that</em> and knowing <em>how</em></td>
+</tr>
+<tr>
+<td>Worked examples</td>
+<td>Several, increasing in difficulty</td>
+<td>One example is an anecdote; three is a method</td>
+</tr>
+<tr>
+<td>Pseudocode</td>
+<td>The procedure, language-independent</td>
+<td>The specification you can implement in any language</td>
+</tr>
+<tr>
+<td>Applications</td>
+<td>Where this is actually used</td>
+<td>Justifies the effort, and shows the failure modes</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>Where it breaks, and why</td>
+<td>Every method in this book fails somewhere; knowing where is the skill</td>
+</tr>
+<tr>
+<td>Comparisons</td>
+<td>Against the neighbouring methods</td>
+<td>Choosing between methods is the practical question</td>
+</tr>
+<tr>
+<td>Recap</td>
+<td>The load-bearing claims, compressed</td>
+<td>For revision, not for first reading</td>
+</tr>
+<tr>
+<td>Exercises</td>
+<td>Basic, intermediate, advanced</td>
+<td>Retrieval practice, which is what makes knowledge stick</td>
+</tr>
+</tbody>
+</table></div>
+<p>Solutions live in a <a href="solutions.html">separate appendix</a>, so that the exercise is an attempt
+rather than a reading.</p>
+<h2 id="pseudocode-not-code">Pseudocode, not code</h2>
+<p>Every algorithm is given in language-independent pseudocode, following the conventions of
+<em>Artificial Intelligence: A Modern Approach</em>: uppercase for procedure names, <code>←</code> for assignment,
+<code>while</code>/<code>if</code> in bold-free plain text, indentation for blocks. This is deliberate. The point of
+the algorithms chapter is to understand the procedure, not to learn a language's syntax; and
+pseudocode is the notation in which algorithms are described in the literature you will read
+next.</p>
+<p>The website you are reading is, of course, written in real code. That distinction is kept
+visible: implementation appears in the interactive labs, never in the teaching text.</p>
+<h2 id="conventions">Conventions</h2>
+<div class="box box--plain"><span class="box-title">Notation</span><ul>
+<li><strong>States</strong> are lowercase \(s\), \(s'\); <strong>actions</strong> lowercase \(a\); <strong>nodes</strong> of a search tree are
+  \(n\) and carry a state.</li>
+<li>\(g(n)\) is the cost of the path from the root to node \(n\); \(h(n)\) is a heuristic estimate of
+  the remaining cost from \(n\) to a goal; \(f(n) = g(n) + h(n)\).</li>
+<li>\(b\) is the branching factor, \(d\) the depth of the shallowest goal, \(m\) the maximum depth of
+  the search space.</li>
+<li>In logic, \(\alpha\), \(\beta\), \(\gamma\) are sentences; \(\theta\) is a substitution;
+  \(\models\) means entails; \(\vdash\) means derives.</li>
+<li>\(P(A \mid B)\) is the conditional probability of \(A\) given \(B\).</li>
+</ul></div>
+<p>Where a source deck uses different notation, the book's notation is used and the source form
+is noted. This is recorded in the <a href="references.html">source register</a>.</p>
+<h2 id="three-ways-to-read-this-book">Three ways to read this book</h2>
+<p><strong>Straight through.</strong> Chapters 1 to 16 in order. This is what the course does, and it is the
+right first pass. Expect roughly 25 to 35 hours of careful reading plus exercises.</p>
+<p><strong>Search first.</strong> If you need search and games now — for a project, or an assignment —
+read 1, 2, 3, 4, 5, 6 and stop. Nothing in that path depends on logic or probability.</p>
+<p><strong>Repair.</strong> If you have met the material before and something did not land, use the
+<a href="roadmap.html">roadmap</a> to find the chapter that owns the idea, and read only that. The
+prerequisite chips at the top of each chapter tell you what it assumes.</p>
+<h2 id="a-note-on-what-understanding-means-here">A note on what "understanding" means here</h2>
+<p>You understand a search algorithm when you can, given a graph, say which node it expands
+next and why, and predict where it will waste time. You understand a heuristic property when
+you can construct a heuristic that violates it. You understand a proof system when you can
+say what it cannot prove. The exercises are written to test exactly those three abilities,
+and the interactive labs exist so that you can watch a claim fail rather than take it on
+trust.</p>
+
+    </div>
+<aside class="toc-rail" aria-label="On this page"><h2>On this page</h2><ol><li class="lvl2"><a href="#the-scope-stated-plainly">The scope, stated plainly</a></li><li class="lvl2"><a href="#the-shape-of-a-chapter">The shape of a chapter</a></li><li class="lvl2"><a href="#pseudocode-not-code">Pseudocode, not code</a></li><li class="lvl2"><a href="#conventions">Conventions</a></li><li class="lvl2"><a href="#three-ways-to-read-this-book">Three ways to read this book</a></li><li class="lvl2"><a href="#a-note-on-what-understanding-means-here">A note on what &quot;understanding&quot; means here</a></li></ol></aside>
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

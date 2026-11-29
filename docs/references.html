@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References — AI: A Complete Course</title>
+<meta name="description" content="The twenty source documents and external works">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html" aria-current="page"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span>References</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<p class="dek">The twenty source documents, what each contains, and the external works used to verify or supplement them.</p>
+
+<h2 id="part-1-the-source-documents">Part 1 — The source documents</h2>
+<p>These are the primary material. Every chapter states which of them it is built from, with page
+ranges. Nothing in this book replaces them: where the book and a deck differ, the difference is
+recorded in the notes at the end of the chapter.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Document</th>
+<th>Pages</th>
+<th>Contents</th>
+<th>Feeds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>MTech_AI_1</code></td>
+<td>35</td>
+<td>What AI is; the four approaches; the Turing Test; foundations; what the course covers</td>
+<td>Ch 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>MTech_AI_2</code></td>
+<td>14</td>
+<td>What AI does today: perception, action, planning, learning; spam, recommenders, games; limits</td>
+<td>Ch 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>MTech_AI_3</code></td>
+<td>57</td>
+<td>Agents; percepts; agent function and program; rationality; PEAS; seven environment dimensions; five architectures</td>
+<td>Ch 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>MTech_AI_4</code></td>
+<td>53</td>
+<td>Problem formulation; well-defined problems; toy problems; tree and graph search; BFS, UCS, DFS, DLS, IDS</td>
+<td>Ch 3, Ch 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>MTech_AI_5</code></td>
+<td>60</td>
+<td>Informed search; evaluation functions; greedy; A*; admissibility; consistency; IDA*, RBFS, SMA*</td>
+<td>Ch 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>MTech_AI_6</code></td>
+<td>73</td>
+<td>Adversarial search; game trees; minimax; alpha–beta; evaluation functions; horizon effect; expectiminimax</td>
+<td>Ch 6</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>MTech_AI_6.1</code></td>
+<td>29</td>
+<td>Games as laboratories; chess; Kriegspiel; belief states; value of information; autonomous vehicles</td>
+<td>Ch 6</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>MTech_AI_7</code></td>
+<td>26</td>
+<td>Knowledge representation; declarative vs procedural; semantic networks; four adequacy criteria</td>
+<td>Ch 7</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>MTech_AI_8</code></td>
+<td>25</td>
+<td>Propositional logic; connectives; truth tables; entailment; inference rules; limits</td>
+<td>Ch 8</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>MTech_AI_9</code></td>
+<td>24</td>
+<td>Predicate logic; objects, predicates, quantifiers; FOL syntax and semantics</td>
+<td>Ch 9</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>MTech_AI_10</code></td>
+<td>20</td>
+<td>Resolution; refutation; CNF; the resolution rule; Horn clauses</td>
+<td>Ch 10</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>MTech_AI_10.1</code></td>
+<td>18</td>
+<td>Soundness and completeness; proof vs truth; Horn clauses; database queries</td>
+<td>Ch 10</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>MTech_AI_11</code></td>
+<td>101</td>
+<td>FOL inference: UI and EI; propositionalisation; Herbrand; unification; MGU; forward and backward chaining; FOL resolution</td>
+<td>Ch 11</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>KR_Unification</code></td>
+<td>25</td>
+<td>Unification, MGU and the unification algorithm — pages 1–25 duplicate <code>MTech_AI_11</code></td>
+<td>Ch 11</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>MTech_AI_12</code></td>
+<td>24</td>
+<td>Probability; product rule; total probability; Bayes' theorem; Bayesian networks; CPTs; conditional independence</td>
+<td>Ch 12, Ch 13</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>MTech_AI_13</code></td>
+<td>30</td>
+<td>Bayesian networks; intrusion-detection example; d-separation; chain, fork, collider; medical test paradox</td>
+<td>Ch 13</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>MTech_AI_14</code></td>
+<td>58</td>
+<td>Inference by enumeration; variable elimination; rejection sampling; likelihood weighting; Gibbs sampling</td>
+<td>Ch 14</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>Neural_Networks_slides</code></td>
+<td>49</td>
+<td>Neurons; activations; MLP; forward propagation; loss; backpropagation; training; CNN; RNN</td>
+<td>Ch 15</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>In_class_Assignment</code></td>
+<td>2</td>
+<td>Ten conceptual questions on adversarial search and decisions under uncertainty</td>
+<td>Ch 6 exercises</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>MTech_AI_Assignment</code></td>
+<td>1</td>
+<td>Three essay questions with prescribed readings on philosophy, ethics and the future of AI</td>
+<td>Ch 16</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total: 20 documents, 724 pages.</strong></p>
+<h2 id="part-2-external-works">Part 2 — External works</h2>
+<p>Used only where the sources are silent or where a claim needed verification. These are <strong>not</strong>
+source material for the curriculum; they are the literature the sources themselves point at.</p>
+<div class="box box--warn"><span class="box-title">Verification status</span><p>The bibliographic details below were checked against the published records as far as this
+environment allows. Where a detail could not be verified, it is omitted rather than guessed.
+Before citing any of these in your own work, verify the entry yourself — that is the standard
+this book holds itself to.</p></div>
+<p><strong>Prescribed by the source assignment</strong> (these define the scope of Chapter 16):</p>
+<ul>
+<li>Russell, S. and Norvig, P., <em>Artificial Intelligence: A Modern Approach</em>, 3rd edition,
+  Chapter 26, "Philosophical Foundations". Sections 26.1–26.2 (weak and strong AI, the Turing
+  Test, the Chinese Room) and section 26.3 (ethics and risks).</li>
+<li>Buolamwini, J. and Gebru, T. (2018), "Gender Shades: Intersectional Accuracy Disparities in
+  Commercial Gender Classification", <em>Proceedings of Machine Learning Research</em> 81, pages 1–15.
+  The paper audits three commercial gender-classification systems and reports error rates broken
+  down by skin type and gender.</li>
+<li>Stanford Institute for Human-Centered Artificial Intelligence, <em>AI Index Report</em> (the source
+  assignment cites the report's "twelve takeaways" summary).</li>
+</ul>
+<p><strong>Standard references for material the book supplies as prerequisite or context:</strong></p>
+<ul>
+<li>Turing, A. M. (1950), "Computing Machinery and Intelligence", <em>Mind</em>, 59(236), 433–460. The
+  origin of the imitation game.</li>
+<li>McCulloch, W. S. and Pitts, W. (1943), "A Logical Calculus of the Ideas Immanent in Nervous
+  Activity", <em>Bulletin of Mathematical Biophysics</em>, 5, 115–133. The threshold neuron.</li>
+<li>Newell, A. and Simon, H. A., <em>Human Problem Solving</em> (1972), and their earlier General Problem
+  Solver reports. The cognitive-modelling tradition of Chapter 1.</li>
+<li>Chomsky, N., <em>Syntactic Structures</em> (1957). The argument that language is creative rather than
+  conditioned, cited in Chapter 1.</li>
+<li>Pearl, J., <em>Probabilistic Reasoning in Intelligent Systems</em> (1988). The origin of Bayesian
+  networks and d-separation as presented in Chapter 13.</li>
+<li>Rumelhart, D., Hinton, G. and Williams, R. (1986), "Learning representations by
+  back-propagating errors", <em>Nature</em>, 323, 533–536. The modern form of backpropagation.</li>
+<li>Korf, R. E. (1985), "Depth-first iterative-deepening: An optimal admissible tree search",
+  <em>Artificial Intelligence</em>, 27(1), 97–109. IDA* and iterative deepening.</li>
+<li>Hart, P., Nilsson, N. and Raphael, B. (1968), "A Formal Basis for the Heuristic Determination of
+  Minimum Cost Paths", <em>IEEE Transactions on Systems Science and Cybernetics</em>, 4(2), 100–107.
+  The A* algorithm.</li>
+</ul>
+<h2 id="part-3-what-the-book-added-and-where-it-says-so">Part 3 — What the book added, and where it says so</h2>
+<p>The book is not a transcription. These are the additions, all labelled at the point of use:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Where</th>
+<th>Why it was needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set, function and relation notation</td>
+<td>Appendix A.1–A.2</td>
+<td>Used from Chapter 3 onward without definition in the sources</td>
+</tr>
+<tr>
+<td>Asymptotic complexity</td>
+<td>Appendix A.7</td>
+<td>Every complexity claim from Chapter 4 depends on it</td>
+</tr>
+<tr>
+<td>Probability axioms</td>
+<td>Chapter 12.2</td>
+<td>The sources use probability without stating its foundations</td>
+</tr>
+<tr>
+<td>Matrix notation for network layers</td>
+<td>Appendix A.5</td>
+<td>Chapter 15 writes weights as matrices</td>
+</tr>
+<tr>
+<td>Derivative rules and the chain rule</td>
+<td>Chapter 15.4</td>
+<td>Backpropagation is the chain rule; the sources state the result without the derivation</td>
+</tr>
+<tr>
+<td>The rationality formula</td>
+<td>Chapter 1.3.8</td>
+<td>The source gives the definition in words; the formula makes it testable</td>
+</tr>
+<tr>
+<td>Pseudocode for every architecture</td>
+<td>Chapter 2.6</td>
+<td>The source shows diagrams; the procedures were not written out</td>
+</tr>
+<tr>
+<td>A short AI timeline</td>
+<td>Chapter 1.4.6</td>
+<td>The source names the foundations but dates nothing</td>
+</tr>
+<tr>
+<td>Worked examples beyond the source's</td>
+<td>Throughout, marked as examples</td>
+<td>One worked example per concept is not enough to learn from</td>
+</tr>
+<tr>
+<td>The comparison tables</td>
+<td>Chapter ends</td>
+<td>The sources compare in prose; tables make the trade-offs checkable</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-4-known-limitations-of-the-source-material">Part 4 — Known limitations of the source material</h2>
+<p>Recorded so that no reader mistakes silence for coverage:</p>
+<ol>
+<li><strong>No machine learning beyond neural networks.</strong> No decision trees, no support vector
+   machines, no clustering, no reinforcement learning as a topic (it appears only as a phrase in
+   the games deck).</li>
+<li><strong>No planning chapter.</strong> STRIPS-style planning, partial-order planning and hierarchical
+   planning are absent.</li>
+<li><strong>No robotics, vision or NLP chapters.</strong> These appear only as capabilities in Chapter 1.</li>
+<li><strong>No multi-agent systems beyond zero-sum games.</strong></li>
+<li><strong>No treatment of search with continuous state spaces</strong> beyond the observation that they are
+   continuous.</li>
+<li><strong>Two decks are assessments, not teaching material</strong>, and contribute questions rather than
+   content.</li>
+<li><strong>Figure content in roughly 250 pages is vector artwork</strong> whose labels do not extract as text.
+   Every such page was read visually before its chapter was written; the diagrams in this book are
+   redrawn from what those figures show, not copied.</li>
+</ol>
+<p>These gaps are the gaps in the course, not in the field. A reader who wants them should go to the
+standard literature; this book will not pretend to cover what its sources do not.</p>
+
+    </div>
+<aside class="toc-rail" aria-label="On this page"><h2>On this page</h2><ol><li class="lvl2"><a href="#part-1-the-source-documents">Part 1 — The source documents</a></li><li class="lvl2"><a href="#part-2-external-works">Part 2 — External works</a></li><li class="lvl2"><a href="#part-3-what-the-book-added-and-where-it-says-so">Part 3 — What the book added, and where it says so</a></li><li class="lvl2"><a href="#part-4-known-limitations-of-the-source-material">Part 4 — Known limitations of the source material</a></li></ol></aside>
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>

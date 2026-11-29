@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Artificial Intelligence Is — AI: A Complete Course</title>
+<meta name="description" content="Four definitions of AI, the Turing Test, the rational-agent view, and what today&#x27;s AI systems actually do.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+<script>
+  try { var t = localStorage.getItem('aic-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Book contents"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span><span class="brand-text"><span class="brand-title">Artificial Intelligence</span><span class="brand-sub">A complete course</span></span></a><button class="nav-search" id="navSearch"><span aria-hidden="true">⌕</span><span>Search the book</span><kbd>/</kbd></button><div class="nav-part"><div class="nav-part-label">Part I · Foundations of Intelligence</div><ul class="nav-list"><li><a href="what-is-ai.html" aria-current="page"><span class="nav-num">1</span><span>What Artificial Intelligence Is</span></a></li><li><a href="intelligent-agents.html"><span class="nav-num">2</span><span>Intelligent Agents</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part II · Problem Solving and Search</div><ul class="nav-list"><li><a href="problem-formulation.html"><span class="nav-num">3</span><span>Formulating Problems for Search</span></a></li><li><a href="uninformed-search.html"><span class="nav-num">4</span><span>Uninformed Search</span></a></li><li><a href="informed-search.html"><span class="nav-num">5</span><span>Informed Search and Heuristics</span></a></li><li><a href="adversarial-search.html"><span class="nav-num">6</span><span>Adversarial Search and Games</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part III · Knowledge Representation and Logical Reasoning</div><ul class="nav-list"><li><a href="knowledge-representation.html"><span class="nav-num">7</span><span>Knowledge Representation</span></a></li><li><a href="propositional-logic.html"><span class="nav-num">8</span><span>Propositional Logic</span></a></li><li><a href="first-order-logic.html"><span class="nav-num">9</span><span>First-Order Logic</span></a></li><li><a href="resolution.html"><span class="nav-num">10</span><span>Resolution, Soundness and Completeness</span></a></li><li><a href="fol-inference.html"><span class="nav-num">11</span><span>Inference in First-Order Logic</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part IV · Reasoning under Uncertainty</div><ul class="nav-list"><li><a href="probability.html"><span class="nav-num">12</span><span>Probability Foundations and Bayes&#x27; Rule</span></a></li><li><a href="bayesian-networks.html"><span class="nav-num">13</span><span>Bayesian Networks and Independence</span></a></li><li><a href="probabilistic-inference.html"><span class="nav-num">14</span><span>Exact and Approximate Probabilistic Inference</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part V · Learning Systems</div><ul class="nav-list"><li><a href="neural-networks.html"><span class="nav-num">15</span><span>Neural Networks and Deep Learning</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Part VI · Reflection: Philosophy, Ethics and the Future</div><ul class="nav-list"><li><a href="philosophy-ethics.html"><span class="nav-num">16</span><span>Philosophy, Ethics and the Future of AI</span></a></li></ul></div><div class="nav-part"><div class="nav-part-label">Reference</div><ul class="nav-list"><li><a href="math-foundations.html"><span class="nav-num">A</span><span>Mathematical Foundations</span></a></li><li><a href="algorithms.html"><span class="nav-num">B</span><span>Algorithm Reference</span></a></li><li><a href="glossary.html"><span class="nav-num">C</span><span>Glossary</span></a></li><li><a href="references.html"><span class="nav-num">D</span><span>References and Source Register</span></a></li><li><a href="solutions.html"><span class="nav-num">E</span><span>Solutions to Exercises</span></a></li><li><a href="overview.html"><span class="nav-num">·</span><span>Course Overview</span></a></li><li><a href="curriculum.html"><span class="nav-num">·</span><span>Full Curriculum</span></a></li><li><a href="roadmap.html"><span class="nav-num">·</span><span>Learning Roadmap</span></a></li><li><a href="visualizations.html"><span class="nav-num">·</span><span>Interactive Visualisations</span></a></li></ul></div></nav>
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="curriculum.html">Part I</a><span class="sep" aria-hidden="true">/</span><span>Chapter 1</span></nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the book (press slash)" title="Search  /">⌕</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <main id="content" class="wrap">
+    <div class="article-col">
+<div class="page-head">
+  <p class="eyebrow">Part I · Foundations of Intelligence</p>
+  <h1>What Artificial Intelligence Is</h1>
+  <p class="dek">Four definitions of AI, the Turing Test, the rational-agent view, and what today&#x27;s AI systems actually do.</p>
+  <div class="meta-row"><span class="chip chip--accent">Chapter 1</span><span class="chip">2 source documents</span></div>
+</div><div class="box box--objectives"><span class="box-title">Learning objectives</span><ul><li>State and distinguish the four classical definitions of AI (acting humanly, thinking humanly, thinking rationally, acting rationally).</li><li>Explain what the Turing Test measures, what the Total Turing Test adds, and why modern AI research does not treat it as a target.</li><li>Explain why the rational-agent formulation became the standard organising framework for the field.</li><li>Identify the academic disciplines that AI draws on and the historical phases of the field.</li><li>Classify real systems (spam filters, recommenders, game engines, navigation) by which definition of AI they satisfy.</li></ul></div><h2 id="11-what-this-course-is-and-what-it-is-not">1.1 What this course is, and what it is not</h2>
+<p>The first thing worth being clear about is the shape of the subject you are about to learn,
+because "artificial intelligence" names at least four different projects and the popular
+meaning is not the academic one.</p>
+<div class="box box--plain"><span class="box-title">What this course is</span><ul>
+<li>A course about <strong>problem solving and reasoning</strong>: how a machine represents a situation, what
+  it can do, and how it decides what to do.</li>
+<li>A course about <strong>how machines make decisions</strong>, including when they cannot be certain.</li>
+</ul>
+<p><strong>What it is not.</strong> It is not a coding-heavy machine-learning course, and it is not a tour of
+AI products. Both of those are worth studying, but they answer different questions. This course
+answers the question <em>"what is the best action to take right now?"</em> — and to answer it you need
+representations, search procedures, logics and probability, which is what the sixteen chapters
+supply.</p></div>
+<p>The distinction matters practically. A student who expects this course to teach them to train a
+model will be confused by a chapter on resolution proofs; a student who understands that both
+are answers to the same underlying question — how does an agent decide? — will see why a
+course spends four chapters on logic before it mentions learning.</p>
+<h2 id="12-defining-artificial-intelligence">1.2 Defining artificial intelligence</h2>
+<h3 id="121-the-definition-problem">1.2.1 The definition problem</h3>
+<p>There is no single definition of AI, and the disagreement is not pedantry.
+Two independent questions get folded into one word:</p>
+<ol>
+<li><strong>Whose behaviour is the standard?</strong> A <em>human</em> standard, or an <em>ideal</em> standard of what it
+   would be correct to do?</li>
+<li><strong>What is being evaluated?</strong> <em>Thinking</em>, which we cannot observe, or <em>acting</em>, which we can?</li>
+</ol>
+<p>Crossing the two questions gives four positions. The source presents exactly this grid.</p>
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="Two by two grid of AI definitions: thinking humanly, thinking rationally, acting humanly, acting rationally">
+  <rect x="120" y="40" width="200" height="110" rx="8" fill="#e8f0f6" stroke="#1f5f8b" stroke-width="1.5"/>
+  <text x="220" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5f8b" font-family="ui-sans-serif, system-ui">THINKING HUMANLY</text>
+  <text x="220" y="94" text-anchor="middle" font-size="11" fill="#3d4453" font-family="ui-sans-serif, system-ui">Cognitive modelling</text>
+  <text x="220" y="112" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">Does the internal process</text>
+  <text x="220" y="126" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">match a human's?</text>
+
+  <rect x="330" y="40" width="200" height="110" rx="8" fill="#f7ede4" stroke="#8a4b1f" stroke-width="1.5"/>
+  <text x="430" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4b1f" font-family="ui-sans-serif, system-ui">THINKING RATIONALLY</text>
+  <text x="430" y="94" text-anchor="middle" font-size="11" fill="#3d4453" font-family="ui-sans-serif, system-ui">Laws of thought</text>
+  <text x="430" y="112" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">Does the reasoning</text>
+  <text x="430" y="126" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">follow logic?</text>
+
+  <rect x="120" y="160" width="200" height="110" rx="8" fill="#e7f2eb" stroke="#2f6b46" stroke-width="1.5"/>
+  <text x="220" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6b46" font-family="ui-sans-serif, system-ui">ACTING HUMANLY</text>
+  <text x="220" y="214" text-anchor="middle" font-size="11" fill="#3d4453" font-family="ui-sans-serif, system-ui">The Turing Test</text>
+  <text x="220" y="232" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">Can it pass as a human</text>
+  <text x="220" y="246" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">in conversation?</text>
+
+  <rect x="330" y="160" width="200" height="110" rx="8" fill="#fbf1dd" stroke="#8a5a12" stroke-width="2.5"/>
+  <text x="430" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a12" font-family="ui-sans-serif, system-ui">ACTING RATIONALLY</text>
+  <text x="430" y="214" text-anchor="middle" font-size="11" fill="#3d4453" font-family="ui-sans-serif, system-ui">The rational agent</text>
+  <text x="430" y="232" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">Does it do the right</text>
+  <text x="430" y="246" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">thing, given what it knows?</text>
+
+  <text x="110" y="26" font-size="11" font-weight="700" fill="#6b7385" font-family="ui-sans-serif, system-ui">HUMAN STANDARD</text>
+  <text x="440" y="26" font-size="11" font-weight="700" fill="#6b7385" font-family="ui-sans-serif, system-ui">IDEAL STANDARD</text>
+  <text x="60" y="100" font-size="11" font-weight="700" fill="#6b7385" font-family="ui-sans-serif, system-ui" transform="rotate(-90 60 100)" text-anchor="middle">THINKING</text>
+  <text x="60" y="220" font-size="11" font-weight="700" fill="#6b7385" font-family="ui-sans-serif, system-ui" transform="rotate(-90 60 220)" text-anchor="middle">ACTING</text>
+  <text x="280" y="292" text-anchor="middle" font-size="10" fill="#6b7385" font-family="ui-sans-serif, system-ui">The highlighted cell is the one this book uses.</text>
+</svg>
+<figcaption><b>Figure 1.1</b> The four definitions of AI. The two axes are whose behaviour sets the
+standard (human or ideal) and what is measured (thought or action). The book adopts acting
+rationally because it is the only cell whose standard is both objective and achievable.</figcaption>
+</figure>
+
+<h3 id="122-a-working-definition">1.2.2 A working definition</h3>
+<p>The source offers this: AI is <em>the field of study that focuses on creating machines that can
+perceive, reason, learn, and act intelligently</em>, and adds the key qualification that AI is
+<strong>not about copying humans — it is about rational decision-making</strong>.</p>
+<p>That is a good working definition because it names four capabilities and then tells you which
+standard to judge them against. Hold on to the four verbs; the book is organised around them.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>The part of this book that gives it to an agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perceive</td>
+<td>Chapter 2 (sensors and percepts), Chapter 13 (reasoning from observations)</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Part III (logic), Part IV (probability)</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>Chapter 15 (neural networks), and the learning element of Chapter 2</td>
+</tr>
+<tr>
+<td>Act</td>
+<td>Part II (choosing actions by search), Chapter 6 (choosing against an opponent)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="123-why-we-need-ai-at-all">1.2.3 Why we need AI at all</h3>
+<p>A conventional program follows fixed rules. That is not a criticism; it is the reason software
+works. But it has a consequence: a rule-based program <strong>fails in complex or uncertain
+situations</strong>, because the situation it meets is not one the programmer anticipated.</p>
+<p>AI methods earn their place in exactly three situations:</p>
+<ol>
+<li><strong>The problem space is large.</strong> Chess has more positions than there are atoms in the
+   observable universe; no table of responses fits in any machine.</li>
+<li><strong>Information is incomplete or uncertain.</strong> A medical diagnosis is made from partial
+   evidence, and the evidence itself is noisy.</li>
+<li><strong>Exact solutions are impractical.</strong> Finding the provably optimal route through a
+   hundred-city network takes longer than the delivery.</li>
+</ol>
+<div class="box box--intuition"><span class="box-title">A useful test for whether you need AI</span><p>Ask: <em>could a competent programmer write the rules?</em> If yes — a payroll system, a file
+converter — use rules; they are cheaper, faster and auditable. If no, because the rules are
+unknown, too numerous, or probabilistic, you are in AI territory. Spam filtering is the clean
+example: nobody can write the rule "if the subject contains FREE and three exclamation marks,
+it is spam", because spammers read that rule and change one character.</p></div>
+<h2 id="13-the-four-approaches-one-at-a-time">1.3 The four approaches, one at a time</h2>
+<h3 id="131-acting-humanly-the-turing-test">1.3.1 Acting humanly: the Turing Test</h3>
+<p>The operational version of "can a machine think?" is: <strong>can a machine imitate human
+conversation?</strong> A human interrogator communicates by text with two hidden
+parties, one human and one machine. If the interrogator cannot reliably tell which is which,
+the machine has passed.</p>
+<p>The test is deliberately behavioural. It asks nothing about the machine's inner life, which is
+both its strength (it is measurable) and its weakness (it can be passed by imitation).</p>
+<h3 id="132-what-the-test-requires">1.3.2 What the test requires</h3>
+<p>This is the part worth memorising, because it is a <em>design specification</em> rather than a
+philosophical curiosity. To pass, a system needs:</p>
+<ul>
+<li><strong>Natural language processing</strong>, to communicate in the interrogator's language.</li>
+<li><strong>Knowledge representation</strong>, to store what it knows and what it is told.</li>
+<li><strong>Automated reasoning</strong>, to use that store to answer and to draw conclusions.</li>
+<li><strong>Machine learning</strong>, to adapt to the situation and to detect patterns.</li>
+</ul>
+<p>Notice that these four are precisely the four technical pillars of classical AI, and they map
+onto Parts III, IV and V of this book. The Turing Test is useful less as a goal than as a
+statement of what a generally intelligent system would have to contain.</p>
+<h3 id="133-the-total-turing-test">1.3.3 The Total Turing Test</h3>
+<p>The original test is text-only. The <strong>Total Turing Test</strong> adds a video signal, so the
+interrogator can test the machine's <em>perceptual</em> abilities, and allows objects to be passed
+through, so it can test <em>manipulation</em>. Passing it additionally requires:</p>
+<ul>
+<li><strong>Computer vision</strong>, to perceive the world.</li>
+<li><strong>Robotics</strong>, to handle objects and move about.</li>
+</ul>
+<h3 id="134-why-ai-does-not-chase-the-turing-test">1.3.4 Why AI does not chase the Turing Test</h3>
+<p>The source gives the argument in two lines: <strong>birds are not aeroplanes, and pigeons are not
+benchmarks.</strong></p>
+<p>Unpack it. Early aviation tried to imitate birds by flapping wings; the working aeroplane used
+a different principle (fixed wings and an engine) and flies far better than any bird. Imitating
+a human is one route to intelligence, not the definition of it. The same slide adds a second,
+sharper point: a system can be tuned to beat a benchmark without acquiring the ability the
+benchmark was meant to measure — <em>pigeons are not benchmarks</em> — which is the modern problem of
+overfitting to tests.</p>
+<div class="box box--warn"><span class="box-title">The engineering reading</span><p>The Turing Test is a <strong>sufficient</strong> demonstration of conversational competence and a poor
+<strong>target</strong> for research, because the cheapest way to pass it is to imitate the surface of
+conversation rather than to build understanding. Chapter 16 takes this up properly, with the
+Chinese Room argument.</p></div>
+<h3 id="135-thinking-humanly-cognitive-modelling">1.3.5 Thinking humanly: cognitive modelling</h3>
+<p>The second approach tries to make the machine's <em>internal processing</em> match a human's, not
+merely its output. Three sources of evidence about how humans actually think are used:
+<strong>introspection</strong>, <strong>psychological experiments</strong>, and <strong>brain imaging</strong>.</p>
+<p>The canonical example is the <strong>General Problem Solver</strong> of <strong>Allen Newell and Herbert Simon</strong>,
+whose stated aim was not just to solve problems but to solve them <em>the way humans do</em>. That constraint is what distinguishes cognitive modelling from
+engineering: a program that gets the right answer by a route no human would take is a failure
+by this standard, and a success by the previous one.</p>
+<p>The discipline that grew from this is <strong>cognitive science</strong>, the intersection of AI,
+psychology, neuroscience, linguistics, philosophy and anthropology.</p>
+<h3 id="136-thinking-rationally-the-laws-of-thought">1.3.6 Thinking rationally: the laws of thought</h3>
+<p>The third approach judges thought by an <strong>ideal</strong> standard: does the reasoning follow the laws
+of logic? The keyword is <strong>logic</strong>, and the classic illustration is the Socratic syllogism:</p>
+<p>\[\frac{\text{All men are mortal},\qquad \text{Socrates is a man}}{\text{Socrates is mortal}}\]</p>
+<p>The appeal is that correctness becomes a mathematical property rather than an opinion. There
+is a right answer, and you can prove it.</p>
+<h3 id="137-why-logic-alone-fails">1.3.7 Why logic alone fails</h3>
+<p>The source gives two problems, and both are fatal if unaddressed.</p>
+<p><strong>Problem 1: real knowledge is uncertain.</strong> "All men are mortal" is fine. But most of what an
+agent knows looks like "this drug usually helps this condition", "the road is probably clear",
+"the email is likely spam". Classical logic cannot express <em>usually</em> or <em>probably</em>. A logic
+that cannot say "probably" must either ignore the uncertainty — and be wrong — or refuse to
+conclude — and be useless.</p>
+<p><strong>Problem 2: computation explodes.</strong> Even where logic applies, deriving the consequences of a
+knowledge base is intractable in general. A system that reasons perfectly but takes ten years
+is not rational; it is merely correct.</p>
+<p>Chapter 12 takes up the first problem (probability), and the whole of Part II takes up the
+second (searching efficiently).</p>
+<h3 id="138-acting-rationally-the-rational-agent">1.3.8 Acting rationally: the rational agent</h3>
+<p>The fourth approach is the one this book uses. Its central object is the <strong>rational agent</strong>,
+defined as <em>an agent that does the right thing, given what it knows</em>.</p>
+<p>An agent, in this sense, has four jobs: <strong>perceive, decide, act, learn</strong>. The definition is
+carefully worded:</p>
+<ul>
+<li><strong>"does the right thing"</strong> — there is a standard of rightness, the <em>performance measure</em>.</li>
+<li><strong>"given what it knows"</strong> — not given the truth, which it may not have access to. An agent
+  that acts well on the information available is rational even if the information was wrong.</li>
+</ul>
+<p>Two advantages make this the modern default:</p>
+<ol>
+<li><strong>It is more general than logic.</strong> Because it permits probabilistic belief and approximate
+   reasoning, it covers the uncertain cases that logic cannot express.</li>
+<li><strong>It is mathematically well-defined.</strong> "The right action" can be defined as the action
+   maximising <em>expected</em> performance, which gives a criterion you can compute with, test
+   against, and prove things about.</li>
+</ol>
+<div class="box box--def"><span class="box-title">The rational action, formally</span><p>Let \(p\) be the agent's percept sequence so far, \(a\) an action available to it, and \(U\) the
+performance measure. The rational action is</p>
+<p>\[a^{\ast} = \arg\max_{a \in A(p)} \; \mathbb{E}\left[\,U \mid p, a\,\right]\]</p>
+<p>where \(A(p)\) is the set of actions available given percepts \(p\) and the expectation is taken
+over the agent's uncertainty about the world. Three things in this line do the work: the
+<strong>maximisation</strong> (it is a decision rule, not a description), the <strong>expectation</strong> (it handles
+uncertainty rather than ignoring it), and the <strong>conditioning on \(p\)</strong> (it uses only what the
+agent has perceived, which is what makes rationality different from omniscience).</p></div>
+<h3 id="139-perfect-versus-limited-rationality">1.3.9 Perfect versus limited rationality</h3>
+<p>There are two versions of the standard, and conflating them causes a lot of confusion.</p>
+<ul>
+<li><strong>Perfect rationality</strong> is the ideal model: choose the action that is genuinely best, given
+  unlimited time and computation. It is a <em>definitional</em> standard, useful for stating what
+  correctness means.</li>
+<li><strong>Limited rationality</strong> (bounded rationality) is reality: choose the best action you can
+  find within the time and resources you have. An agent that computes the perfect move after
+  the game has ended has not acted rationally.</li>
+</ul>
+<p>This is not a minor caveat. It is the reason Chapter 6 has a section on cutting off search
+early and estimating the position instead — the algorithm that searches forever is not the
+better player.</p>
+<div class="box box--check"><span class="box-title">Knowledge check</span><p>A chess program has five seconds per move. It can either search depth 4 and find the true best
+move, or search depth 8 and find a move that is best among those it examined but not globally
+best. Which move is the rational one, and does your answer change if the performance measure is
+"win this game" rather than "play perfectly"?</p>
+<details class="reveal"><summary>Show answer</summary><div class="reveal-body">
+Under limited rationality, the depth-8 move is rational: it is the best the agent can identify
+within its budget, and its deeper information makes it better in expectation than the depth-4
+move. Under perfect rationality the depth-4 move is "correct" only if it happens to be the
+global best. The performance measure does not change the answer, but it does change what you
+would measure to check the agent: wins, not agreement with an oracle.
+</div></details></div>
+<h3 id="1310-the-four-approaches-compared">1.3.10 The four approaches compared</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Acting humanly</th>
+<th>Thinking humanly</th>
+<th>Thinking rationally</th>
+<th>Acting rationally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard</strong></td>
+<td>Human behaviour</td>
+<td>Human cognition</td>
+<td>Logic</td>
+<td>Expected performance</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Turing Test</td>
+<td>Comparison with human traces</td>
+<td>Proof</td>
+<td>Doing the right thing</td>
+</tr>
+<tr>
+<td><strong>Strength</strong></td>
+<td>Measurable, end-to-end</td>
+<td>Explains human error too</td>
+<td>Correctness is provable</td>
+<td>Handles uncertainty and cost</td>
+</tr>
+<tr>
+<td><strong>Weakness</strong></td>
+<td>Imitable without understanding</td>
+<td>Requires a theory of mind</td>
+<td>Cannot express "probably"; intractable</td>
+<td>Needs a performance measure, which is often the hard part</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>A chatbot that passes</td>
+<td>General Problem Solver</td>
+<td>A theorem prover</td>
+<td>A chess engine, a router</td>
+</tr>
+</tbody>
+</table></div>
+<p>The book uses the fourth column, and says so whenever a result depends on it.</p>
+<h2 id="14-where-ai-came-from">1.4 Where AI came from</h2>
+<p>AI did not appear from nowhere; it inherited a question from each of eight disciplines.</p>
+<h3 id="141-philosophy">1.4.1 Philosophy</h3>
+<p>Philosophers asked the three questions AI still answers: <strong>can reasoning be mechanised?</strong>,
+<strong>where does knowledge come from?</strong>, and <strong>how does thought lead to action?</strong> The first is the question of whether a machine can reason at all; the
+second is the question of whether knowledge is innate or learned, which is the modern
+supervised-versus-unsupervised distinction; the third is the connection between belief and
+behaviour, which is the agent loop.</p>
+<h3 id="142-mathematics">1.4.2 Mathematics</h3>
+<p>Mathematics supplied three things: <strong>logic</strong>, <strong>computation</strong>, and <strong>probability</strong> — and, just
+as importantly, three limits.</p>
+<ul>
+<li><strong>Algorithms have limits.</strong> Some functions are not computable at all.</li>
+<li><strong>Some problems are intractable.</strong> Computable, but not in any feasible time. This is why
+  search needs heuristics rather than exhaustive enumeration.</li>
+<li><strong>Uncertainty is unavoidable.</strong> Which is why probability is part of the toolkit rather than
+  an optional extra.</li>
+</ul>
+<h3 id="143-economics">1.4.3 Economics</h3>
+<p>Economics contributed <strong>utility</strong>, <strong>decision theory</strong> and <strong>game theory</strong>.
+Utility is the formalisation of "how good is this outcome"; decision theory combines utility
+with probability to say what to do under uncertainty; game theory extends it to settings where
+the outcome depends on other agents' choices. The source's example is well chosen: choosing a
+route in traffic is a decision under uncertainty, because you do not know the traffic.</p>
+<h3 id="144-neuroscience-and-psychology">1.4.4 Neuroscience and psychology</h3>
+<p>The core insight is that <strong>simple neurons produce complex intelligence</strong>, which is the premise
+of Chapter 15. The warning attached to it is just as important: <strong>more hardware is not more
+intelligence</strong>. A larger brain is not automatically a better one, and a
+larger network is not automatically a better model — which is why Chapter 15 spends time on
+overfitting.</p>
+<h3 id="145-language">1.4.5 Language</h3>
+<p>From linguistics, via Chomsky, comes the observation that <strong>language is creative, not merely
+conditioned behaviour</strong>: speakers produce sentences they have never heard. The bridge to AI is
+that understanding language requires understanding the world, not just the statistics of word
+sequences.</p>
+<h3 id="146-a-short-timeline-supplementary">1.4.6 A short timeline (supplementary)</h3>
+<p>The source deck states the foundations but does not date them. The following milestones are
+standard in the literature and are supplied here as <strong>external context, not source material</strong>.
+Verify any date you intend to cite elsewhere.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1943</td>
+<td>McCulloch and Pitts model the neuron as a threshold unit</td>
+</tr>
+<tr>
+<td>1950</td>
+<td>Turing publishes "Computing Machinery and Intelligence", proposing the imitation game</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>The Dartmouth Summer Research Project; the term <em>artificial intelligence</em> is adopted</td>
+</tr>
+<tr>
+<td>1957–58</td>
+<td>The perceptron; the General Problem Solver</td>
+</tr>
+<tr>
+<td>1969–74</td>
+<td>First "AI winter": limits of perceptrons and of combinatorial search become clear</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>Expert systems in commercial use; the second winter follows their cost</td>
+</tr>
+<tr>
+<td>1997</td>
+<td>Deep Blue defeats Kasparov at chess</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>Deep convolutional networks win ImageNet by a wide margin</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>AlphaGo defeats Lee Sedol at Go</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>Large language models become general-purpose text interfaces</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read this table as a sequence of <em>methods</em>, not of hype: each row is a technique becoming
+feasible because computation or data changed, which is the pattern the rest of this book
+explains.</p>
+<h2 id="15-what-ai-systems-do-today">1.5 What AI systems do today</h2>
+<h3 id="151-many-specialised-minds-not-one-brain">1.5.1 Many specialised minds, not one brain</h3>
+<p>The source's framing is worth keeping: <strong>AI today is not a single machine or a miracle; it is
+a collection of systems doing specific kinds of thinking extremely well</strong>. Think of AI as many
+specialised minds, not one brain.,</p>
+<p>That framing is accurate and it disciplines the rest of the chapter: each capability below is a
+different technique, and none of them is "general intelligence".</p>
+<h3 id="152-perception">1.5.2 Perception</h3>
+<p>AI systems can now <strong>see</strong> (images, video), <strong>hear</strong> (speech, sound), and <strong>read and write</strong>
+text. The pipeline is the same in each case:</p>
+<p>\[\text{raw signal} \;\longrightarrow\; \text{pattern} \;\longrightarrow\; \text{meaning}\]</p>
+<p>The first arrow is the hard one. "Meaning" is not in the pixels; it has to be inferred, which is
+why perception is a probabilistic problem (Part IV) rather than a lookup.</p>
+<h3 id="153-acting-in-the-physical-world">1.5.3 Acting in the physical world</h3>
+<p>Some systems do not merely think, they act. They must <strong>sense the environment</strong>, <strong>decide
+safely</strong>, and <strong>act and recover from errors</strong>.</p>
+<p>The third requirement is the one that separates robotics from software. A program that crashes
+can be restarted; a robot arm that crashes has damaged something. This is why the environment
+classification in Chapter 2 matters so much: a physical environment is continuous, dynamic and
+partially observable, and each of those properties forces an architectural change.</p>
+<h3 id="154-planning-and-scheduling">1.5.4 Planning and scheduling</h3>
+<p>AI is strong where a problem has many simultaneous constraints: <strong>scheduling</strong>, <strong>routing</strong>,
+<strong>resource allocation</strong>. Humans do this slowly and inconsistently; a search procedure does it
+repeatedly and fast.</p>
+<p>This is the direct application of Part II. A scheduling problem is a state space; the
+constraints are the goal test; the cost is what you minimise.</p>
+<h3 id="155-learning-from-experience">1.5.5 Learning from experience</h3>
+<p>Modern AI improves <strong>by learning from data</strong>, not by being told every rule. It becomes less
+wrong over time by finding patterns.</p>
+<p>The source adds a sentence that is worth more than it looks: <strong>learning does not guarantee
+correctness; it guarantees adaptation.</strong> A learned model adapts to its data. If the data
+encodes a bias, the model adapts to the bias. Chapter 16 returns to this with a documented
+case.</p>
+<h3 id="156-case-study-spam-filtering">1.5.6 Case study: spam filtering</h3>
+<p>The clearest small example of learning versus rules.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Rule-based</th>
+<th>Learned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How it is built</td>
+<td>A programmer writes "IF subject contains FREE and !!! THEN spam"</td>
+<td>Trained on thousands of labelled emails</td>
+</tr>
+<tr>
+<td>Weakness</td>
+<td>Spammers read the rule and change one character</td>
+<td>Needs labelled data; can be fooled by distribution shift</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Transparent, debuggable</td>
+<td>Captures statistical patterns in words, links and sender behaviour</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Edit the rules</td>
+<td>Retrain on new data</td>
+</tr>
+</tbody>
+</table></div>
+<p>The learned system's advantage is not that it is cleverer; it is that the <em>pattern</em> it uses was
+found in data rather than guessed by a person. The trade-off is exactly the one Chapter 15
+formalises as the bias-variance trade-off.</p>
+<h3 id="157-case-study-recommendation-systems">1.5.7 Case study: recommendation systems</h3>
+<p>No rule says "User A likes science fiction". The system learns from <strong>clicks, watch time, likes
+and skips</strong> that users with similar behaviour have similar preferences. Early recommendations
+are poor and become personalised as interaction accumulates.</p>
+<p>Two things are worth noticing. The signal is <strong>implicit</strong> — nobody is asked what they like — so
+the labels are noisy. And the system's objective is engagement, which is not the same as the
+user's interest; that gap is an ethics problem, not a technical one.</p>
+<h3 id="158-case-study-games">1.5.8 Case study: games</h3>
+<p>Games are <strong>laboratories for intelligence</strong>: they are bounded, they have a precise score, and
+they can be played millions of times. AI systems learn strategies through exploration,
+sometimes finding solutions humans never imagined.</p>
+<p>The source's table of what transfers from games to the world is a good summary of why
+Chapter 6 is worth its length:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Game environment</th>
+<th>What the AI learns</th>
+<th>Core learning idea</th>
+<th>Real-world application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board games (chess, Go)</td>
+<td>Long-term strategy</td>
+<td>Reinforcement learning, self-play</td>
+<td>Trading, network routing, resource allocation</td>
+</tr>
+<tr>
+<td>Atari video games</td>
+<td>Action selection from raw visual input</td>
+<td>Trial and error with rewards</td>
+<td>Robot control</td>
+</tr>
+<tr>
+<td>Multi-agent games (poker)</td>
+<td>Reasoning under uncertainty, bluffing</td>
+<td>Game theory, mixed strategies</td>
+<td>Cybersecurity, competitive markets</td>
+</tr>
+<tr>
+<td>Simulated robotics</td>
+<td>Motor control, balance, grasping</td>
+<td>Sim-to-real transfer</td>
+<td>Warehouse robots, arms</td>
+</tr>
+<tr>
+<td>Driving simulators</td>
+<td>Navigation, collision avoidance</td>
+<td>Sequential decision-making</td>
+<td>Autonomous vehicles</td>
+</tr>
+<tr>
+<td>Game-style search spaces</td>
+<td>Exploring huge state spaces</td>
+<td>Heuristic search, policy learning</td>
+<td>Protein folding, discovery</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box box--warn"><span class="box-title">One caution about this table</span><p>The transfer is real but partial. A policy learned in a simulator transfers to the world only
+if the simulator's distribution matches the world's; when it does not, the policy fails in
+precisely the situations the simulator omitted. "Sim-to-real" is a research problem, not a
+guarantee.</p></div>
+<h3 id="159-invisible-ai">1.5.9 Invisible AI</h3>
+<p>Most AI is quiet: <strong>search engines, recommendations, spam and fraud detection</strong>. The strongest
+technologies disappear into routine.</p>
+<p>This is a useful corrective to the public picture. The systems that matter most are the ones
+nobody calls AI any more, because they work.</p>
+<h2 id="16-what-ai-still-cannot-do">1.6 What AI still cannot do</h2>
+<p>The source is direct about this.</p>
+<ul>
+<li><strong>Common sense.</strong> Systems do not know the things every person knows: that water is wet, that
+  a cup cannot pass through a table, that a request to "put the book on the shelf" does not
+  mean "put the shelf on the book".</li>
+<li><strong>Human judgment.</strong> Deciding what <em>should</em> be done is not a prediction problem.</li>
+<li><strong>Awareness of consequences.</strong> A system optimising a stated objective will pursue that
+  objective, including through side effects its designers did not consider.</li>
+</ul>
+<p>It remains <strong>task-specific and dependent on humans</strong>. The big picture the source offers is the
+right one to carry into the rest of the book: AI extends human capability — it helps us
+perceive, learn, reason and act at scale — and <strong>human responsibility remains central</strong>.</p>
+<h2 id="17-chapter-recap">1.7 Chapter recap</h2>
+<ul>
+<li>There is no single definition of AI; four are in use, obtained by crossing <em>human vs ideal</em>
+  with <em>thinking vs acting</em>.</li>
+<li>The Turing Test is the acting-humanly standard. It requires natural language processing,
+  knowledge representation, automated reasoning and machine learning — and the Total version
+  adds computer vision and robotics.</li>
+<li>AI does not chase the Turing Test because imitating a bird is not how you build an aeroplane,
+  and because a benchmark can be beaten without the ability it was meant to measure.</li>
+<li>The rational-agent standard is the one this book uses: <strong>do the right thing, given what you
+  know</strong>, formalised as maximising expected performance conditioned on the percept sequence.</li>
+<li>Perfect rationality is the ideal; limited rationality is the engineering reality.</li>
+<li>AI's foundations are philosophy, mathematics, economics, neuroscience, psychology, computer
+  engineering, control theory and linguistics.</li>
+<li>Today's AI is a collection of specialised systems, not one mind, and it remains task-specific,
+  dependent on humans, and weak on common sense.</li>
+</ul>
+<h2 id="18-exercises">1.8 Exercises</h2>
+<ol class="exercises">
+<li>For each of the following, say which of the four definitions of AI it best satisfies, and why: (a) a chess engine that beats a grandmaster, (b) a program that reproduces human reaction times on a memory task, (c) a theorem prover for Euclidean geometry, (d) a chatbot that passes as human for five minutes. <span class="difficulty difficulty--basic">basic</span></li>
+
+<li>The Turing Test is often described as a test of intelligence. State one thing it would
+certify if passed, and one thing it would not, and explain the difference in terms of the four
+requirements listed in section 1.3.2. <span class="difficulty difficulty--basic">basic</span></li>
+
+<li>An agent's performance measure is "number of emails correctly classified". Give a scenario
+in which an agent that maximises this measure behaves badly, and state what the measure should
+have been. <span class="difficulty difficulty--inter">intermediate</span></li>
+
+<li>Using the formal definition in section 1.3.8, explain precisely why an agent that ignores
+its percept sequence cannot be rational under that definition, even if it happens to choose the
+best action. <span class="difficulty difficulty--inter">intermediate</span></li>
+
+<li>Consider a program that finds the optimal route between two cities by exhaustive search.
+For each of the three conditions in section 1.2.3, say whether the program is an AI method and
+why. <span class="difficulty difficulty--inter">intermediate</span></li>
+
+<li>"More hardware is not more intelligence." Give one argument from the history of neural
+networks and one from the theory of search that support this claim. <span class="difficulty difficulty--adv">advanced</span></li>
+
+<li>A student claims: "Since logic cannot express uncertainty, and the rational agent can,
+logic is useless for AI." Assess this claim. Your answer should identify at least one thing
+logic gives an agent that expected-utility maximisation does not. <span class="difficulty difficulty--adv">advanced</span></li>
+
+<li>Design a performance measure for an automated taxi that does not reduce to "arrive
+quickly", and explain which of the seven environment dimensions (Chapter 2) makes the measure
+hard to optimise. <span class="difficulty difficulty--adv">advanced</span></li>
+</ol>
+<div class="box box--source"><span class="box-title">Where this chapter comes from</span><p><code>MTech_AI_1</code> pages 3–35 (definitions, four approaches, foundations, what the course covers) and
+<code>MTech_AI_2</code> pages 2–14 (what AI does today, case studies, limitations). Section 1.4.6 is
+supplementary: the source states the foundations without dates, and the timeline is supplied
+from standard references and marked as external.</p></div><div class="box box--source"><span class="box-title">Source material</span><ul><li><code>MTech_AI_1</code>, pp. 1-35</li><li><code>MTech_AI_2</code>, pp. 1-14</li></ul></div><div class="complete-bar" data-complete="what-is-ai"><button class="btn" data-mark>Mark chapter as complete</button><span data-mark-label>Progress is stored in this browser only.</span></div>
+<nav class="pager" aria-label="Chapter navigation"><span class="empty"></span><a class="next" href="intelligent-agents.html"><span class="dir">next</span><span class="t">Intelligent Agents</span></a></nav>
+    </div>
+<aside class="toc-rail" aria-label="On this page"><h2>On this page</h2><ol><li class="lvl2"><a href="#11-what-this-course-is-and-what-it-is-not">1.1 What this course is, and what it is not</a></li><li class="lvl2"><a href="#12-defining-artificial-intelligence">1.2 Defining artificial intelligence</a></li><li class="lvl3"><a href="#121-the-definition-problem">1.2.1 The definition problem</a></li><li class="lvl3"><a href="#122-a-working-definition">1.2.2 A working definition</a></li><li class="lvl3"><a href="#123-why-we-need-ai-at-all">1.2.3 Why we need AI at all</a></li><li class="lvl2"><a href="#13-the-four-approaches-one-at-a-time">1.3 The four approaches, one at a time</a></li><li class="lvl3"><a href="#131-acting-humanly-the-turing-test">1.3.1 Acting humanly: the Turing Test</a></li><li class="lvl3"><a href="#132-what-the-test-requires">1.3.2 What the test requires</a></li><li class="lvl3"><a href="#133-the-total-turing-test">1.3.3 The Total Turing Test</a></li><li class="lvl3"><a href="#134-why-ai-does-not-chase-the-turing-test">1.3.4 Why AI does not chase the Turing Test</a></li><li class="lvl3"><a href="#135-thinking-humanly-cognitive-modelling">1.3.5 Thinking humanly: cognitive modelling</a></li><li class="lvl3"><a href="#136-thinking-rationally-the-laws-of-thought">1.3.6 Thinking rationally: the laws of thought</a></li><li class="lvl3"><a href="#137-why-logic-alone-fails">1.3.7 Why logic alone fails</a></li><li class="lvl3"><a href="#138-acting-rationally-the-rational-agent">1.3.8 Acting rationally: the rational agent</a></li><li class="lvl3"><a href="#139-perfect-versus-limited-rationality">1.3.9 Perfect versus limited rationality</a></li><li class="lvl3"><a href="#1310-the-four-approaches-compared">1.3.10 The four approaches compared</a></li><li class="lvl2"><a href="#14-where-ai-came-from">1.4 Where AI came from</a></li><li class="lvl3"><a href="#141-philosophy">1.4.1 Philosophy</a></li><li class="lvl3"><a href="#142-mathematics">1.4.2 Mathematics</a></li><li class="lvl3"><a href="#143-economics">1.4.3 Economics</a></li><li class="lvl3"><a href="#144-neuroscience-and-psychology">1.4.4 Neuroscience and psychology</a></li><li class="lvl3"><a href="#145-language">1.4.5 Language</a></li><li class="lvl3"><a href="#146-a-short-timeline-supplementary">1.4.6 A short timeline (supplementary)</a></li><li class="lvl2"><a href="#15-what-ai-systems-do-today">1.5 What AI systems do today</a></li><li class="lvl3"><a href="#151-many-specialised-minds-not-one-brain">1.5.1 Many specialised minds, not one brain</a></li><li class="lvl3"><a href="#152-perception">1.5.2 Perception</a></li><li class="lvl3"><a href="#153-acting-in-the-physical-world">1.5.3 Acting in the physical world</a></li><li class="lvl3"><a href="#154-planning-and-scheduling">1.5.4 Planning and scheduling</a></li><li class="lvl3"><a href="#155-learning-from-experience">1.5.5 Learning from experience</a></li><li class="lvl3"><a href="#156-case-study-spam-filtering">1.5.6 Case study: spam filtering</a></li><li class="lvl3"><a href="#157-case-study-recommendation-systems">1.5.7 Case study: recommendation systems</a></li><li class="lvl3"><a href="#158-case-study-games">1.5.8 Case study: games</a></li><li class="lvl3"><a href="#159-invisible-ai">1.5.9 Invisible AI</a></li><li class="lvl2"><a href="#16-what-ai-still-cannot-do">1.6 What AI still cannot do</a></li><li class="lvl2"><a href="#17-chapter-recap">1.7 Chapter recap</a></li><li class="lvl2"><a href="#18-exercises">1.8 Exercises</a></li></ol></aside>
+  </main>
+  <footer class="site-foot">
+    <span>AI: A Complete Course — built from twenty source decks of DS-F-1004.</span>
+    <span><a href="references.html">Sources</a> · <a href="glossary.html">Glossary</a> · <a href="curriculum.html">Curriculum</a></span>
+  </footer>
+</div>
+</div>
+<dialog class="search-dialog" id="searchDialog" aria-label="Search">
+  <div class="search-top">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="searchInput" placeholder="Search chapters, sections, terms…" autocomplete="off" aria-label="Search query">
+    <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+  </div>
+  <ul class="search-results" id="searchResults"></ul>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/viz.js" defer></script>
+</body>
+</html>
